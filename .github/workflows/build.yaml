@@ -4,9 +4,9 @@ on:
   push:
     branches: ["main"]
   pull_request:
-  schedule:
-    # Upstream releases are picked up on the hour; the panel polls this index.
-    - cron: "17 * * * *"
+  # Started hourly by the Worker in 5stackgg/scheduler to pick up upstream
+  # releases (the panel polls this index), because GitHub's own schedule
+  # trigger runs hours late or not at all.
   workflow_dispatch:
     inputs:
       force:
