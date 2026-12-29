@@ -24,11 +24,10 @@ Two different things are called "plugin" in 5Stack, and both live here:
 | `game` | A CS2 server plugin (SwiftlyS2 or CounterStrikeSharp) that loads into the game server | The panel, into each node's plugin store |
 | `bundle` | One project shipping both halves itself | Both of the above |
 
-Most things that feel like a pair are not a bundle. 5Stack Inventory is a
-**panel** plugin that names the CS2 Inventory Simulator in `pairs_with` and
-describes how it configures it in `wiring` — the game plugin is somebody else's
-project with its own entry, and republishing its releases would list the same
-download twice under two names. Reach for `bundle` only when one repo genuinely
+Most things that feel like a pair are not a bundle. A **panel** plugin that
+works with somebody else's game plugin names it in `pairs_with` and describes
+how it configures it in `wiring` — the game plugin has its own entry, and
+republishing its releases would list the same download twice under two names. Reach for `bundle` only when one repo genuinely
 ships both halves.
 
 ## Adding a plugin
