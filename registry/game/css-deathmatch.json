@@ -1,0 +1,494 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "css-deathmatch",
+  "kind": "game",
+  "game": "css",
+  "name": "Deathmatch (CS:S)",
+  "author": "AlliedModders",
+  "description": "Deathmatch for CS:S community servers: quick respawns, a weapon menu (type guns), preset or random spawn points, spawn protection, free for all or teams, and bots. Use it on a Custom server. A modified copy of CS:S DM by AlliedModders.",
+  "homepage": "https://github.com/alliedmodders/cssdm",
+  "tags": ["gamemode", "deathmatch", "ffa", "css"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "sourcemod": {
+      "repo": "EsportAdria/css-deathmatch",
+      "asset": "css-deathmatch-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/sourcemod/configs/cssdm/cssdm.equip.txt",
+  "config_schema": {
+    "type": "object",
+    "title": "Deathmatch",
+    "description": "Settings of the deathmatch mode. Other console variables go under Advanced.",
+    "x-5stack-format": "keyvalues",
+    "x-5stack-root": "Equipment",
+    "x-5stack-order": [
+      "Rules",
+      "Settings",
+      "Menus",
+      "AutoItems",
+      "BotItems",
+      "SecondaryMenu",
+      "PrimaryMenu"
+    ],
+    "properties": {
+      "Rules": {
+        "type": "object",
+        "title": "Game",
+        "x-5stack-order": [
+          "cssdm_ffa_enabled",
+          "mp_timelimit",
+          "cssdm_force_mapchanges",
+          "cssdm_respawn_wait",
+          "cssdm_spawn_method",
+          "cssdm_spawn_protection",
+          "cssdm_prot_time",
+          "cssdm_refill_ammo",
+          "cssdm_allow_c4",
+          "cssdm_equipment_persistent",
+          "cssdm_bots_balance",
+          "cssdm_ragdoll_time"
+        ],
+        "properties": {
+          "cssdm_ffa_enabled": {
+            "type": "boolean",
+            "title": "Free for all: teammates can be killed too"
+          },
+          "mp_timelimit": {
+            "type": "integer",
+            "title": "Minutes on one map (0 for no limit)",
+            "minimum": 0
+          },
+          "cssdm_force_mapchanges": {
+            "type": "integer",
+            "title": "When the time is up",
+            "enum": [2, 1, 0],
+            "x-5stack-enum-names": [
+              "Show the scoreboard, then change the map",
+              "Change the map at once",
+              "Leave it to the game (the map may never end)"
+            ]
+          },
+          "cssdm_respawn_wait": {
+            "type": "number",
+            "title": "Seconds before a respawn",
+            "minimum": 0
+          },
+          "cssdm_spawn_method": {
+            "type": "string",
+            "title": "Spawn points",
+            "enum": ["preset", "none"],
+            "x-5stack-enum-names": [
+              "Spread over the map, where the plugin knows the map",
+              "The map's own team spawns"
+            ]
+          },
+          "cssdm_spawn_protection": {
+            "type": "boolean",
+            "title": "Protection after a respawn"
+          },
+          "cssdm_prot_time": {
+            "type": "number",
+            "title": "Seconds of protection",
+            "minimum": 0
+          },
+          "cssdm_refill_ammo": {
+            "type": "boolean",
+            "title": "Refill spare ammo"
+          },
+          "cssdm_allow_c4": {
+            "type": "boolean",
+            "title": "Keep the bomb in the game"
+          },
+          "cssdm_equipment_persistent": {
+            "type": "boolean",
+            "title": "Remember each player's weapons for the next visit"
+          },
+          "cssdm_bots_balance": {
+            "type": "integer",
+            "title": "Fill the server with bots up to this many players (0 for none)",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "cssdm_ragdoll_time": {
+            "type": "integer",
+            "title": "Seconds a body stays on the ground (0 removes it at once, 20 keeps it)",
+            "minimum": 0,
+            "maximum": 20
+          }
+        }
+      },
+      "Settings": {
+        "type": "object",
+        "title": "Chat",
+        "x-5stack-order": ["guns_command"],
+        "properties": {
+          "guns_command": {
+            "type": "boolean",
+            "title": "Players can type guns to choose weapons again"
+          }
+        }
+      },
+      "Menus": {
+        "type": "object",
+        "title": "Weapon choice",
+        "x-5stack-order": ["primary", "secondary", "buy"],
+        "properties": {
+          "primary": {
+            "type": "boolean",
+            "title": "Menu for the primary weapon"
+          },
+          "secondary": {
+            "type": "boolean",
+            "title": "Menu for the pistol"
+          },
+          "buy": {
+            "type": "boolean",
+            "title": "Allow the normal buy menu"
+          }
+        }
+      },
+      "AutoItems": {
+        "type": "object",
+        "title": "Given to every player",
+        "x-5stack-order": [
+          "health",
+          "armor",
+          "helmet",
+          "flashbangs",
+          "smokegrenade",
+          "hegrenade",
+          "defusekits",
+          "nightvision"
+        ],
+        "properties": {
+          "health": {
+            "type": "integer",
+            "title": "Health",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "armor": {
+            "type": "integer",
+            "title": "Armor",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "helmet": {
+            "type": "boolean",
+            "title": "Helmet"
+          },
+          "flashbangs": {
+            "type": "integer",
+            "title": "Flashbangs",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "smokegrenade": {
+            "type": "boolean",
+            "title": "Smoke grenade"
+          },
+          "hegrenade": {
+            "type": "boolean",
+            "title": "HE grenade"
+          },
+          "defusekits": {
+            "type": "boolean",
+            "title": "Defuse kit"
+          },
+          "nightvision": {
+            "type": "boolean",
+            "title": "Night vision"
+          }
+        }
+      },
+      "BotItems": {
+        "type": "object",
+        "title": "Bots",
+        "x-5stack-order": [
+          "health",
+          "armor",
+          "helmet",
+          "flashbangs",
+          "smokegrenade",
+          "hegrenade",
+          "defusekits",
+          "m4a1",
+          "ak47",
+          "awp",
+          "galil",
+          "aug",
+          "deagle"
+        ],
+        "properties": {
+          "health": {
+            "type": "integer",
+            "title": "Health",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "armor": {
+            "type": "integer",
+            "title": "Armor",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "helmet": {
+            "type": "boolean",
+            "title": "Helmet"
+          },
+          "flashbangs": {
+            "type": "integer",
+            "title": "Flashbangs",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "smokegrenade": {
+            "type": "boolean",
+            "title": "Smoke grenade"
+          },
+          "hegrenade": {
+            "type": "boolean",
+            "title": "HE grenade"
+          },
+          "defusekits": {
+            "type": "boolean",
+            "title": "Defuse kit"
+          },
+          "m4a1": {
+            "type": "boolean",
+            "title": "Bots may use: M4A1"
+          },
+          "ak47": {
+            "type": "boolean",
+            "title": "Bots may use: AK-47"
+          },
+          "awp": {
+            "type": "boolean",
+            "title": "Bots may use: AWP"
+          },
+          "galil": {
+            "type": "boolean",
+            "title": "Bots may use: Galil"
+          },
+          "aug": {
+            "type": "boolean",
+            "title": "Bots may use: AUG"
+          },
+          "deagle": {
+            "type": "boolean",
+            "title": "Bots may use: Desert Eagle"
+          }
+        }
+      },
+      "SecondaryMenu": {
+        "type": "object",
+        "title": "Pistols players can choose",
+        "x-5stack-order": ["usp", "glock", "deagle", "p228", "elite", "fiveseven"],
+        "properties": {
+          "usp": {
+            "type": "boolean",
+            "title": "USP"
+          },
+          "glock": {
+            "type": "boolean",
+            "title": "Glock"
+          },
+          "deagle": {
+            "type": "boolean",
+            "title": "Desert Eagle"
+          },
+          "p228": {
+            "type": "boolean",
+            "title": "P228"
+          },
+          "elite": {
+            "type": "boolean",
+            "title": "Dual Elites"
+          },
+          "fiveseven": {
+            "type": "boolean",
+            "title": "Five-SeveN"
+          }
+        }
+      },
+      "PrimaryMenu": {
+        "type": "object",
+        "title": "Primary weapons players can choose",
+        "x-5stack-order": [
+          "m4a1",
+          "ak47",
+          "awp",
+          "scout",
+          "sg552",
+          "galil",
+          "famas",
+          "aug",
+          "m249",
+          "g3sg1",
+          "sg550",
+          "ump45",
+          "mp5navy",
+          "tmp",
+          "mac10",
+          "p90",
+          "m3",
+          "xm1014"
+        ],
+        "properties": {
+          "m4a1": {
+            "type": "boolean",
+            "title": "M4A1"
+          },
+          "ak47": {
+            "type": "boolean",
+            "title": "AK-47"
+          },
+          "awp": {
+            "type": "boolean",
+            "title": "AWP"
+          },
+          "scout": {
+            "type": "boolean",
+            "title": "Scout"
+          },
+          "sg552": {
+            "type": "boolean",
+            "title": "SG 552"
+          },
+          "galil": {
+            "type": "boolean",
+            "title": "Galil"
+          },
+          "famas": {
+            "type": "boolean",
+            "title": "FAMAS"
+          },
+          "aug": {
+            "type": "boolean",
+            "title": "AUG"
+          },
+          "m249": {
+            "type": "boolean",
+            "title": "M249"
+          },
+          "g3sg1": {
+            "type": "boolean",
+            "title": "G3SG1"
+          },
+          "sg550": {
+            "type": "boolean",
+            "title": "SG 550"
+          },
+          "ump45": {
+            "type": "boolean",
+            "title": "UMP-45"
+          },
+          "mp5navy": {
+            "type": "boolean",
+            "title": "MP5"
+          },
+          "tmp": {
+            "type": "boolean",
+            "title": "TMP"
+          },
+          "mac10": {
+            "type": "boolean",
+            "title": "MAC-10"
+          },
+          "p90": {
+            "type": "boolean",
+            "title": "P90"
+          },
+          "m3": {
+            "type": "boolean",
+            "title": "M3"
+          },
+          "xm1014": {
+            "type": "boolean",
+            "title": "XM1014"
+          }
+        }
+      }
+    }
+  },
+  "config_default": {
+    "Rules": {
+      "cssdm_ffa_enabled": true,
+      "mp_timelimit": 15,
+      "cssdm_force_mapchanges": 2,
+      "cssdm_respawn_wait": 0.75,
+      "cssdm_spawn_method": "preset",
+      "cssdm_spawn_protection": true,
+      "cssdm_prot_time": 2,
+      "cssdm_refill_ammo": true,
+      "cssdm_allow_c4": false,
+      "cssdm_equipment_persistent": true,
+      "cssdm_bots_balance": 0,
+      "cssdm_ragdoll_time": 2
+    },
+    "Settings": {
+      "guns_command": true
+    },
+    "Menus": {
+      "primary": true,
+      "secondary": true,
+      "buy": false
+    },
+    "AutoItems": {
+      "health": 100,
+      "armor": 100,
+      "helmet": true,
+      "flashbangs": 0,
+      "smokegrenade": false,
+      "hegrenade": false,
+      "defusekits": false,
+      "nightvision": false
+    },
+    "BotItems": {
+      "health": 100,
+      "armor": 100,
+      "helmet": true,
+      "flashbangs": 0,
+      "smokegrenade": false,
+      "hegrenade": false,
+      "defusekits": false,
+      "ak47": true,
+      "m4a1": true,
+      "awp": true,
+      "galil": true,
+      "aug": true,
+      "deagle": true
+    },
+    "SecondaryMenu": {
+      "usp": true,
+      "glock": true,
+      "deagle": true,
+      "p228": true,
+      "elite": true,
+      "fiveseven": true
+    },
+    "PrimaryMenu": {
+      "m4a1": true,
+      "ak47": true,
+      "awp": true,
+      "scout": true,
+      "sg552": true,
+      "galil": true,
+      "famas": true,
+      "aug": true,
+      "m249": true,
+      "g3sg1": true,
+      "sg550": true,
+      "ump45": true,
+      "mp5navy": true,
+      "tmp": true,
+      "mac10": true,
+      "p90": true,
+      "m3": true,
+      "xm1014": true
+    }
+  }
+}

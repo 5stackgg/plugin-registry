@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "csgo-map-vote",
+  "kind": "game",
+  "game": "csgo",
+  "name": "Map vote (CS:GO)",
+  "author": "AlliedModders",
+  "description": "Players vote for the next map near the end of the current one, or earlier with !rtv. They put a map in the vote with !nominate, or !nominate de_nuke. It offers the maps chosen for the server. Works with Deathmatch 3.0.0-ea.3 or newer, but not with Surf, which has a map vote of its own. Use it on a Custom server. A modified copy of SourceMod's own map vote by AlliedModders.",
+  "homepage": "https://github.com/alliedmodders/sourcemod",
+  "tags": ["map vote", "rtv", "csgo"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "sourcemod": {
+      "repo": "EsportAdria/source-map-vote",
+      "asset": "csgo-map-vote-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/sourcemod/configs/mapvote_settings.cfg",
+  "config_default": {
+    "Vote": {
+      "sm_mapvote_endvote": true,
+      "sm_mapvote_start": 3,
+      "sm_mapvote_startround": 2,
+      "sm_mapvote_voteduration": 20,
+      "sm_mapvote_include": 5,
+      "sm_mapvote_exclude": 2,
+      "sm_mapvote_extend": 1,
+      "sm_extendmap_timestep": 10,
+      "sm_extendmap_roundstep": 5,
+      "sm_mapvote_runoff": false
+    },
+    "Rock the Vote": {
+      "sm_rtv_needed": 0.6,
+      "sm_rtv_minplayers": 1,
+      "sm_rtv_initialdelay": 30,
+      "sm_rtv_interval": 120,
+      "sm_rtv_changetime": "0"
+    }
+  },
+  "config_schema": {
+    "type": "object",
+    "title": "Map vote",
+    "description": "Settings of the map vote. The vote offers the maps chosen for the server.",
+    "x-5stack-format": "keyvalues",
+    "x-5stack-root": "Settings",
+    "x-5stack-order": ["Vote", "Rock the Vote"],
+    "properties": {
+      "Vote": {
+        "type": "object",
+        "title": "Vote near the end of the map",
+        "x-5stack-order": [
+          "sm_mapvote_endvote",
+          "sm_mapvote_start",
+          "sm_mapvote_startround",
+          "sm_mapvote_voteduration",
+          "sm_mapvote_include",
+          "sm_mapvote_exclude",
+          "sm_mapvote_extend",
+          "sm_extendmap_timestep",
+          "sm_extendmap_roundstep",
+          "sm_mapvote_runoff"
+        ],
+        "properties": {
+          "sm_mapvote_endvote": {
+            "type": "boolean",
+            "title": "Hold a vote near the end of the map"
+          },
+          "sm_mapvote_start": {
+            "type": "number",
+            "title": "Minutes before the end of the map at which it starts",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "sm_mapvote_startround": {
+            "type": "integer",
+            "title": "Rounds before the end at which it starts (only on servers with a round limit)",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "sm_mapvote_voteduration": {
+            "type": "integer",
+            "title": "Seconds players have to vote",
+            "minimum": 5,
+            "maximum": 60
+          },
+          "sm_mapvote_include": {
+            "type": "integer",
+            "title": "Maps in one vote",
+            "minimum": 2,
+            "maximum": 6
+          },
+          "sm_mapvote_exclude": {
+            "type": "integer",
+            "title": "Maps played last that are left out (a short map list keeps up to three to choose from)",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "sm_mapvote_extend": {
+            "type": "integer",
+            "title": "Times players may vote to stay on the map (0 for never)",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "sm_extendmap_timestep": {
+            "type": "integer",
+            "title": "Minutes added each time",
+            "minimum": 5,
+            "maximum": 60
+          },
+          "sm_extendmap_roundstep": {
+            "type": "integer",
+            "title": "Rounds added each time (only on servers with a round limit)",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "sm_mapvote_runoff": {
+            "type": "boolean",
+            "title": "Second vote between the two best maps when none gets half of the votes"
+          }
+        }
+      },
+      "Rock the Vote": {
+        "type": "object",
+        "title": "Vote asked for by players (!rtv)",
+        "x-5stack-order": [
+          "sm_rtv_needed",
+          "sm_rtv_minplayers",
+          "sm_rtv_initialdelay",
+          "sm_rtv_interval",
+          "sm_rtv_changetime"
+        ],
+        "properties": {
+          "sm_rtv_needed": {
+            "type": "number",
+            "title": "Share of the players that must type !rtv (0.6 is 60 percent)",
+            "minimum": 0.05,
+            "maximum": 1
+          },
+          "sm_rtv_minplayers": {
+            "type": "integer",
+            "title": "Players that must be on the server",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "sm_rtv_initialdelay": {
+            "type": "number",
+            "title": "Seconds after a map starts before !rtv works",
+            "minimum": 0,
+            "maximum": 1800
+          },
+          "sm_rtv_interval": {
+            "type": "number",
+            "title": "Seconds after a vote before !rtv works again",
+            "minimum": 0,
+            "maximum": 1800
+          },
+          "sm_rtv_changetime": {
+            "type": "string",
+            "title": "When the chosen map starts",
+            "enum": ["0", "1", "2"],
+            "x-5stack-enum-names": ["At once", "After the round", "At the end of the map"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "cs16-map-vote",
+  "kind": "game",
+  "game": "cs16",
+  "name": "Map vote (CS 1.6)",
+  "author": "Brad Jones and Fysiks",
+  "description": "Players vote for the next map near the end of the current one, or earlier with !rtv. They put a map in the vote with !nominate, or !nominate de_nuke. It offers the maps chosen for the server. Works with Deathmatch. Use it on a Custom server. A modified copy of Galileo by Brad Jones and Fysiks.",
+  "homepage": "https://github.com/fysiks1/amxx-galileo",
+  "tags": ["map vote", "rtv", "cs16"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "amxmodx": {
+      "repo": "EsportAdria/cs16-map-vote",
+      "asset": "cs16-map-vote-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/amxmodx/configs/map_vote.json",
+  "config_default": {
+    "vote": {
+      "end_of_map": true,
+      "start_seconds": 150,
+      "seconds": 15,
+      "maps": 5,
+      "exclude": 2,
+      "extends": 1,
+      "extend_minutes": 10,
+      "runoff": false,
+      "show_choices": true,
+      "sounds": true
+    },
+    "rtv": {
+      "enabled": true,
+      "percent": 60,
+      "wait_minutes": 1,
+      "reminder_minutes": 2
+    },
+    "nominations": {
+      "per_player": 1
+    }
+  },
+  "config_schema": {
+    "type": "object",
+    "title": "Map vote",
+    "description": "Settings of the map vote. The vote offers the maps chosen for the server.",
+    "x-5stack-order": ["vote", "rtv", "nominations"],
+    "properties": {
+      "vote": {
+        "type": "object",
+        "title": "Vote near the end of the map",
+        "x-5stack-order": [
+          "end_of_map",
+          "start_seconds",
+          "seconds",
+          "maps",
+          "exclude",
+          "extends",
+          "extend_minutes",
+          "runoff",
+          "show_choices",
+          "sounds"
+        ],
+        "properties": {
+          "end_of_map": {
+            "type": "boolean",
+            "title": "Hold a vote near the end of the map"
+          },
+          "start_seconds": {
+            "type": "integer",
+            "title": "Seconds before the end of the map at which it starts",
+            "minimum": 60,
+            "maximum": 600
+          },
+          "seconds": {
+            "type": "integer",
+            "title": "Seconds players have to vote",
+            "minimum": 5,
+            "maximum": 30
+          },
+          "maps": {
+            "type": "integer",
+            "title": "Maps in one vote",
+            "minimum": 2,
+            "maximum": 8
+          },
+          "exclude": {
+            "type": "integer",
+            "title": "Maps played last that are left out (a short map list keeps up to three to choose from)",
+            "minimum": 0,
+            "maximum": 16
+          },
+          "extends": {
+            "type": "integer",
+            "title": "Times players may vote to stay on the map (0 for never)",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "extend_minutes": {
+            "type": "integer",
+            "title": "Minutes added each time",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "runoff": {
+            "type": "boolean",
+            "title": "Second vote between the two best maps when none gets half of the votes"
+          },
+          "show_choices": {
+            "type": "boolean",
+            "title": "Show in chat what each player voted for"
+          },
+          "sounds": {
+            "type": "boolean",
+            "title": "Voice countdown before a vote"
+          }
+        }
+      },
+      "rtv": {
+        "type": "object",
+        "title": "Vote asked for by players (!rtv)",
+        "x-5stack-order": ["enabled", "percent", "wait_minutes", "reminder_minutes"],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Players may ask for a vote with !rtv"
+          },
+          "percent": {
+            "type": "integer",
+            "title": "Percent of the players that must type !rtv",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "wait_minutes": {
+            "type": "integer",
+            "title": "Minutes after a map starts before !rtv works",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "reminder_minutes": {
+            "type": "integer",
+            "title": "Minutes between reminders of how many more are needed (0 for none)",
+            "minimum": 0,
+            "maximum": 30
+          }
+        }
+      },
+      "nominations": {
+        "type": "object",
+        "title": "Maps suggested by players (!nominate)",
+        "x-5stack-order": ["per_player"],
+        "properties": {
+          "per_player": {
+            "type": "integer",
+            "title": "Maps each player may put in the vote (0 turns it off)",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      }
+    }
+  }
+}

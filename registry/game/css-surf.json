@@ -1,0 +1,272 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "css-surf",
+  "kind": "game",
+  "game": "css",
+  "name": "Surf (CS:S)",
+  "author": "shavit",
+  "description": "Surf for CS:S community servers: a timer with stages, bonuses, records, five styles, practice checkpoints and a map vote. Comes with timer zones for more than 700 maps. Add surf maps to the panel and pick them for the server. Use it on a Custom server. A modified copy of bhoptimer by shavit, with zones from SurfTimer.",
+  "homepage": "https://github.com/shavitush/bhoptimer",
+  "tags": ["gamemode", "surf", "css"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "sourcemod": {
+      "repo": "EsportAdria/source-surf",
+      "asset": "css-surf-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/sourcemod/configs/surf_settings.cfg",
+  "config_schema": {
+    "type": "object",
+    "title": "Surf",
+    "description": "Settings of the surf timer. Other console variables go under Advanced.",
+    "x-5stack-format": "keyvalues",
+    "x-5stack-root": "Settings",
+    "x-5stack-order": ["Movement", "Timer", "Players", "Maps"],
+    "properties": {
+      "Movement": {
+        "type": "object",
+        "title": "Movement",
+        "x-5stack-order": ["surf_airaccelerate", "shavit_misc_prespeed", "shavit_misc_noclipme"],
+        "properties": {
+          "surf_airaccelerate": {
+            "type": "integer",
+            "title": "Air acceleration (100 to 150 is usual, higher turns more easily)",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "shavit_misc_prespeed": {
+            "type": "string",
+            "title": "Speed when leaving the start zone",
+            "enum": ["0", "1", "2", "3"],
+            "x-5stack-enum-names": [
+              "No limit",
+              "Limited to running speed",
+              "No jumping up speed in the zone",
+              "Running speed and no jumping up speed"
+            ]
+          },
+          "shavit_misc_noclipme": {
+            "type": "string",
+            "title": "Players may fly around with !nc (stops their timer)",
+            "enum": ["0", "1", "2"],
+            "x-5stack-enum-names": ["No", "Yes", "Server admins only"]
+          }
+        }
+      },
+      "Timer": {
+        "type": "object",
+        "title": "Timer",
+        "x-5stack-order": [
+          "shavit_checkpoints_enabled",
+          "shavit_core_pause",
+          "shavit_zones_enable_stage_restart",
+          "shavit_wr_recordlimit"
+        ],
+        "properties": {
+          "shavit_checkpoints_enabled": {
+            "type": "boolean",
+            "title": "Practice checkpoints (!cp); loading one ends the timed run"
+          },
+          "shavit_core_pause": {
+            "type": "boolean",
+            "title": "Players may pause their run (!pause)"
+          },
+          "shavit_zones_enable_stage_restart": {
+            "type": "boolean",
+            "title": "Players may go back to the start of their stage (!rs)"
+          },
+          "shavit_wr_recordlimit": {
+            "type": "integer",
+            "title": "Times shown in the records menu (!wr)",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        }
+      },
+      "Players": {
+        "type": "object",
+        "title": "Players",
+        "x-5stack-order": [
+          "shavit_misc_godmode",
+          "shavit_misc_noblock",
+          "shavit_misc_playeropacity",
+          "shavit_misc_autorespawn",
+          "shavit_misc_weaponcommands",
+          "shavit_misc_hideradar",
+          "shavit_misc_advertisementinterval"
+        ],
+        "properties": {
+          "shavit_misc_godmode": {
+            "type": "string",
+            "title": "Damage",
+            "enum": ["0", "1", "2", "3", "4"],
+            "x-5stack-enum-names": [
+              "Players take all damage",
+              "No fall damage",
+              "No damage from other players",
+              "No damage at all",
+              "Only from other players"
+            ]
+          },
+          "shavit_misc_noblock": {
+            "type": "boolean",
+            "title": "Players pass through each other"
+          },
+          "shavit_misc_playeropacity": {
+            "type": "integer",
+            "title": "How visible players are (0 invisible, 255 solid, -1 leave as is)",
+            "minimum": -1,
+            "maximum": 255
+          },
+          "shavit_misc_autorespawn": {
+            "type": "number",
+            "title": "Seconds until a dead player is back (0 for no respawn)",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "shavit_misc_weaponcommands": {
+            "type": "string",
+            "title": "Pistol commands (!usp, !glock)",
+            "enum": ["0", "1", "2", "3"],
+            "x-5stack-enum-names": [
+              "Off",
+              "On",
+              "On, spare ammo never runs out",
+              "On, the magazine never runs out"
+            ]
+          },
+          "shavit_misc_hideradar": {
+            "type": "boolean",
+            "title": "Hide the radar"
+          },
+          "shavit_misc_advertisementinterval": {
+            "type": "integer",
+            "title": "Seconds between the help messages in chat (0 for none)",
+            "minimum": 0
+          }
+        }
+      },
+      "Maps": {
+        "type": "object",
+        "title": "Maps and voting",
+        "x-5stack-order": [
+          "shavit_timelimit_default",
+          "shavit_timelimit_dynamic",
+          "shavit_timelimit_minimum",
+          "shavit_timelimit_maximum",
+          "smc_mapvote_start_time",
+          "smc_mapvote_duration",
+          "smc_mapvote_extend_limit",
+          "smc_mapvote_extend_time",
+          "smc_mapvote_blockmap_interval",
+          "smc_rtv_delay",
+          "smc_rtv_required_percentage"
+        ],
+        "properties": {
+          "shavit_timelimit_default": {
+            "type": "integer",
+            "title": "Minutes per map",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "shavit_timelimit_dynamic": {
+            "type": "boolean",
+            "title": "Set the time from how long players take on the map"
+          },
+          "shavit_timelimit_minimum": {
+            "type": "integer",
+            "title": "Shortest time in minutes when it is set that way",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "shavit_timelimit_maximum": {
+            "type": "integer",
+            "title": "Longest time in minutes when it is set that way (0 for no limit)",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "smc_mapvote_start_time": {
+            "type": "integer",
+            "title": "Minutes before the end when the map vote starts",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "smc_mapvote_duration": {
+            "type": "number",
+            "title": "Minutes the vote stays open",
+            "minimum": 0.1,
+            "maximum": 10
+          },
+          "smc_mapvote_extend_limit": {
+            "type": "integer",
+            "title": "Times players can vote to stay on a map (0 for never, -1 for no limit)",
+            "minimum": -1,
+            "maximum": 100
+          },
+          "smc_mapvote_extend_time": {
+            "type": "integer",
+            "title": "Minutes added when they vote to stay",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "smc_mapvote_blockmap_interval": {
+            "type": "integer",
+            "title": "Maps to play before one can come back",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "smc_rtv_delay": {
+            "type": "integer",
+            "title": "Minutes after a map starts before !rtv works",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "smc_rtv_required_percentage": {
+            "type": "integer",
+            "title": "Percent of players who must type !rtv",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  },
+  "config_default": {
+    "Movement": {
+      "surf_airaccelerate": 150,
+      "shavit_misc_prespeed": "2",
+      "shavit_misc_noclipme": "1"
+    },
+    "Timer": {
+      "shavit_checkpoints_enabled": true,
+      "shavit_core_pause": true,
+      "shavit_zones_enable_stage_restart": true,
+      "shavit_wr_recordlimit": 50
+    },
+    "Players": {
+      "shavit_misc_godmode": "3",
+      "shavit_misc_noblock": true,
+      "shavit_misc_playeropacity": 69,
+      "shavit_misc_autorespawn": 1.5,
+      "shavit_misc_weaponcommands": "2",
+      "shavit_misc_hideradar": true,
+      "shavit_misc_advertisementinterval": 600
+    },
+    "Maps": {
+      "shavit_timelimit_default": 40,
+      "shavit_timelimit_dynamic": false,
+      "shavit_timelimit_minimum": 20,
+      "shavit_timelimit_maximum": 60,
+      "smc_mapvote_start_time": 5,
+      "smc_mapvote_duration": 1,
+      "smc_mapvote_extend_limit": 3,
+      "smc_mapvote_extend_time": 10,
+      "smc_mapvote_blockmap_interval": 1,
+      "smc_rtv_delay": 5,
+      "smc_rtv_required_percentage": 50
+    }
+  }
+}

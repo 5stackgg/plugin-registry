@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "cs16-surf",
+  "kind": "game",
+  "game": "cs16",
+  "name": "Surf (CS 1.6)",
+  "author": "EsportAdria",
+  "description": "Surf for CS 1.6 community servers: quick respawns, no damage, players pass through each other, a timer with the best times of every map, and practice checkpoints. It uses the start and finish buttons most speed maps have; admins can place their own with /zones. Add surf maps to the panel and pick them for the server. Use it on a Custom server.",
+  "homepage": "https://github.com/EsportAdria/cs16-surf",
+  "tags": ["gamemode", "surf", "cs16"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "amxmodx": {
+      "repo": "EsportAdria/cs16-surf",
+      "asset": "cs16-surf-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/amxmodx/configs/surf.json",
+  "config_schema": {
+    "type": "object",
+    "title": "Surf",
+    "description": "Settings of the surf mode.",
+    "x-5stack-order": ["server", "players", "timer", "checkpoints"],
+    "properties": {
+      "server": {
+        "type": "object",
+        "title": "Game",
+        "x-5stack-order": ["time_limit", "air_acceleration", "max_speed", "auto_bunnyhop"],
+        "properties": {
+          "time_limit": {
+            "type": "integer",
+            "title": "Minutes on one map (0 for no limit)",
+            "minimum": 0,
+            "maximum": 1440
+          },
+          "air_acceleration": {
+            "type": "integer",
+            "title": "Air acceleration (100 is usual, higher turns more easily)",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "max_speed": {
+            "type": "integer",
+            "title": "Highest speed a player can reach (game units per second)",
+            "minimum": 320,
+            "maximum": 10000
+          },
+          "auto_bunnyhop": {
+            "type": "boolean",
+            "title": "Holding jump keeps jumping"
+          }
+        }
+      },
+      "players": {
+        "type": "object",
+        "title": "Players",
+        "x-5stack-order": ["damage", "collisions", "weapon", "respawn_delay"],
+        "properties": {
+          "damage": {
+            "type": "boolean",
+            "title": "Players can hurt each other, and weapons lie on the map"
+          },
+          "collisions": {
+            "type": "boolean",
+            "title": "Players block each other"
+          },
+          "weapon": {
+            "type": "string",
+            "title": "Weapon at every spawn, besides the knife",
+            "enum": ["knife", "usp", "scout"],
+            "x-5stack-enum-names": ["None", "USP", "Scout"]
+          },
+          "respawn_delay": {
+            "type": "number",
+            "title": "Seconds before a respawn",
+            "minimum": 0.1,
+            "maximum": 30
+          }
+        }
+      },
+      "timer": {
+        "type": "object",
+        "title": "Timer",
+        "x-5stack-order": ["enabled", "clock", "start_at_spawn", "announce", "outlines", "places"],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Time the runs"
+          },
+          "clock": {
+            "type": "boolean",
+            "title": "Show the clock and the speed"
+          },
+          "start_at_spawn": {
+            "type": "boolean",
+            "title": "Without a start on the map, the time starts when leaving the spawn"
+          },
+          "announce": {
+            "type": "boolean",
+            "title": "Tell everyone when a player sets a new best time"
+          },
+          "outlines": {
+            "type": "boolean",
+            "title": "Draw the start and the finish an admin placed"
+          },
+          "places": {
+            "type": "integer",
+            "title": "Best times shown with /top",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "checkpoints": {
+        "type": "object",
+        "title": "Checkpoints",
+        "x-5stack-order": ["enabled"],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Players can save a checkpoint (/cp) and go back to it (/tp); that ends the timed run"
+          }
+        }
+      }
+    }
+  },
+  "config_default": {
+    "server": {
+      "time_limit": 30,
+      "air_acceleration": 100,
+      "max_speed": 2000,
+      "auto_bunnyhop": true
+    },
+    "players": {
+      "damage": false,
+      "collisions": false,
+      "weapon": "knife",
+      "respawn_delay": 1
+    },
+    "timer": {
+      "enabled": true,
+      "clock": true,
+      "start_at_spawn": true,
+      "announce": true,
+      "outlines": true,
+      "places": 10
+    },
+    "checkpoints": {
+      "enabled": true
+    }
+  }
+}

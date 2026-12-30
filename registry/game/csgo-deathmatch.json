@@ -1,0 +1,1178 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "csgo-deathmatch",
+  "kind": "game",
+  "game": "csgo",
+  "name": "Deathmatch (CS:GO)",
+  "author": "Maxximou5",
+  "description": "Free-for-all deathmatch for CS:GO community servers: instant respawns on spread-out spawn points, a gun menu (!guns), headshot-only and pistol modes, spawn protection, health and ammo back on kills. Use it on a Custom server. A modified copy of csgo-deathmatch by Maxximou5.",
+  "homepage": "https://github.com/Maxximou5/csgo-deathmatch",
+  "tags": ["gamemode", "deathmatch", "ffa", "csgo"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "sourcemod": {
+      "repo": "EsportAdria/csgo-deathmatch",
+      "asset": "csgo-deathmatch-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/sourcemod/configs/deathmatch/deathmatch.ini",
+  "config_schema": {
+    "type": "object",
+    "title": "Deathmatch",
+    "description": "Settings of the deathmatch mode. Map time and other console variables go under Advanced.",
+    "x-5stack-format": "keyvalues",
+    "x-5stack-root": "Deathmatch Config",
+    "x-5stack-order": ["Config", "Options", "Preferences", "Equipment"],
+    "properties": {
+      "Config": {
+        "type": "object",
+        "title": "Setup",
+        "x-5stack-order": ["dm_config_name"],
+        "properties": {
+          "dm_config_name": {
+            "type": "string",
+            "title": "Name of this setup, shown to players (up to 24 characters)",
+            "maxLength": 24
+          }
+        }
+      },
+      "Options": {
+        "type": "object",
+        "title": "Game",
+        "x-5stack-order": [
+          "dm_enabled",
+          "dm_enable_valve_deathmatch",
+          "dm_welcomemsg",
+          "dm_infomsg",
+          "dm_free_for_all",
+          "dm_hide_radar",
+          "dm_reset_score",
+          "dm_display_killfeed",
+          "dm_display_killfeed_player",
+          "dm_display_killfeed_player_allow_client",
+          "dm_display_damage_panel",
+          "dm_display_damage_panel_allow_client",
+          "dm_display_damage_popup",
+          "dm_display_damage_popup_allow_client",
+          "dm_display_damage_text",
+          "dm_display_damage_text_allow_client",
+          "dm_sounds_bell_hit",
+          "dm_sounds_bell_hit_allow_client",
+          "dm_sounds_bell_kill",
+          "dm_sounds_bell_kill_allow_client",
+          "dm_sounds_bell_headshot",
+          "dm_sounds_bell_headshot_allow_client",
+          "dm_sounds_deaths",
+          "dm_sounds_deaths_allow_client",
+          "dm_sounds_bodyshots",
+          "dm_sounds_bodyshots_allow_client",
+          "dm_sounds_headshots",
+          "dm_sounds_headshots_allow_client",
+          "dm_sounds_gunshots",
+          "dm_sounds_gunshots_allow_client",
+          "dm_sounds_gunshots_distance",
+          "dm_headshot_only",
+          "dm_headshot_only_allow_client",
+          "dm_headshot_only_allow_world",
+          "dm_headshot_only_allow_knife",
+          "dm_headshot_only_allow_taser",
+          "dm_headshot_only_allow_nade",
+          "dm_respawn",
+          "dm_respawn_time",
+          "dm_respawn_valve",
+          "dm_spawn_default",
+          "dm_spawn_los",
+          "dm_spawn_los_attempts",
+          "dm_spawn_distance",
+          "dm_spawn_distance_attempts",
+          "dm_spawn_protection_time",
+          "dm_remove_knife_damage",
+          "dm_remove_blood_player",
+          "dm_remove_blood_walls",
+          "dm_remove_cash",
+          "dm_remove_chickens",
+          "dm_remove_objectives",
+          "dm_remove_ragdoll",
+          "dm_remove_ragdoll_time",
+          "dm_remove_spawn_weapons",
+          "dm_remove_ground_weapons",
+          "dm_remove_dropped_weapons",
+          "dm_replenish_ammo_empty",
+          "dm_replenish_ammo_reload",
+          "dm_replenish_ammo_kill",
+          "dm_replenish_ammo_type",
+          "dm_replenish_ammo_hs_kill",
+          "dm_replenish_ammo_hs_type",
+          "dm_replenish_grenade",
+          "dm_replenish_grenade_kill",
+          "dm_nade_messages",
+          "dm_cash_messages",
+          "dm_hp_enable",
+          "dm_hp_start",
+          "dm_hp_max",
+          "dm_hp_kill",
+          "dm_hp_headshot",
+          "dm_hp_knife",
+          "dm_hp_nade",
+          "dm_hp_messages",
+          "dm_ap_enable",
+          "dm_ap_max",
+          "dm_ap_kill",
+          "dm_ap_headshot",
+          "dm_ap_knife",
+          "dm_ap_nade",
+          "dm_ap_messages"
+        ],
+        "properties": {
+          "dm_enabled": {
+            "type": "boolean",
+            "title": "Deathmatch on"
+          },
+          "dm_enable_valve_deathmatch": {
+            "type": "boolean",
+            "title": "Work alongside Valve's own Deathmatch mode"
+          },
+          "dm_welcomemsg": {
+            "type": "boolean",
+            "title": "Tell joining players that the server runs Deathmatch"
+          },
+          "dm_infomsg": {
+            "type": "boolean",
+            "title": "Tell players the current settings"
+          },
+          "dm_free_for_all": {
+            "type": "boolean",
+            "title": "Free for all: teammates can be killed too"
+          },
+          "dm_hide_radar": {
+            "type": "boolean",
+            "title": "Hide the radar"
+          },
+          "dm_reset_score": {
+            "type": "boolean",
+            "title": "Players may reset their score (admins only by default)"
+          },
+          "dm_display_killfeed": {
+            "type": "boolean",
+            "title": "Kill feed for everyone"
+          },
+          "dm_display_killfeed_player": {
+            "type": "boolean",
+            "title": "Kill feed only for the attacker and the victim"
+          },
+          "dm_display_killfeed_player_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: only their own kills in the kill feed"
+          },
+          "dm_display_damage_panel": {
+            "type": "boolean",
+            "title": "Panel with the enemy's health and the damage done"
+          },
+          "dm_display_damage_panel_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: damage panel"
+          },
+          "dm_display_damage_popup": {
+            "type": "boolean",
+            "title": "Damage shown above the enemy"
+          },
+          "dm_display_damage_popup_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: damage above the enemy"
+          },
+          "dm_display_damage_text": {
+            "type": "boolean",
+            "title": "Damage written in chat"
+          },
+          "dm_display_damage_text_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: damage in chat"
+          },
+          "dm_sounds_bell_hit": {
+            "type": "boolean",
+            "title": "Bell sound on a hit"
+          },
+          "dm_sounds_bell_hit_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: bell on a hit"
+          },
+          "dm_sounds_bell_kill": {
+            "type": "boolean",
+            "title": "Bell sound on a kill"
+          },
+          "dm_sounds_bell_kill_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: bell on a kill"
+          },
+          "dm_sounds_bell_headshot": {
+            "type": "boolean",
+            "title": "Bell sound on a headshot"
+          },
+          "dm_sounds_bell_headshot_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: bell on a headshot"
+          },
+          "dm_sounds_deaths": {
+            "type": "boolean",
+            "title": "Mute death sounds"
+          },
+          "dm_sounds_deaths_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: mute death sounds"
+          },
+          "dm_sounds_bodyshots": {
+            "type": "boolean",
+            "title": "Mute body hit sounds"
+          },
+          "dm_sounds_bodyshots_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: mute body hit sounds"
+          },
+          "dm_sounds_headshots": {
+            "type": "boolean",
+            "title": "Mute headshot sounds"
+          },
+          "dm_sounds_headshots_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: mute headshot sounds"
+          },
+          "dm_sounds_gunshots": {
+            "type": "boolean",
+            "title": "Mute gunshots from far away (only for players who turn it on, and only if they may choose it)"
+          },
+          "dm_sounds_gunshots_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: mute gunshots from far away"
+          },
+          "dm_sounds_gunshots_distance": {
+            "type": "number",
+            "title": "Distance from which gunshots count as far away (game units)",
+            "minimum": 0
+          },
+          "dm_headshot_only": {
+            "type": "boolean",
+            "title": "Headshots only"
+          },
+          "dm_headshot_only_allow_client": {
+            "type": "boolean",
+            "title": "Players may choose this themselves: headshots only"
+          },
+          "dm_headshot_only_allow_world": {
+            "type": "boolean",
+            "title": "Headshots only: fall and other world damage still counts"
+          },
+          "dm_headshot_only_allow_knife": {
+            "type": "boolean",
+            "title": "Headshots only: knife damage still counts"
+          },
+          "dm_headshot_only_allow_taser": {
+            "type": "boolean",
+            "title": "Headshots only: Zeus damage still counts"
+          },
+          "dm_headshot_only_allow_nade": {
+            "type": "boolean",
+            "title": "Headshots only: grenade damage still counts"
+          },
+          "dm_respawn": {
+            "type": "boolean",
+            "title": "Respawn after dying"
+          },
+          "dm_respawn_time": {
+            "type": "number",
+            "title": "Seconds before a respawn",
+            "minimum": 0
+          },
+          "dm_respawn_valve": {
+            "type": "boolean",
+            "title": "Use Valve's Deathmatch respawning instead of the plugin's"
+          },
+          "dm_spawn_default": {
+            "type": "boolean",
+            "title": "Use the map's normal spawn points"
+          },
+          "dm_spawn_los": {
+            "type": "boolean",
+            "title": "Respawn out of sight of enemies"
+          },
+          "dm_spawn_los_attempts": {
+            "type": "integer",
+            "title": "Tries to find a spawn point out of sight",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "dm_spawn_distance": {
+            "type": "number",
+            "title": "Smallest distance to an enemy when respawning, squared (100000 is about 316 game units)",
+            "minimum": 0
+          },
+          "dm_spawn_distance_attempts": {
+            "type": "integer",
+            "title": "Tries to find a spawn point that far away",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "dm_spawn_protection_time": {
+            "type": "number",
+            "title": "Seconds of protection after a respawn (0 for none)",
+            "minimum": 0
+          },
+          "dm_remove_knife_damage": {
+            "type": "boolean",
+            "title": "Knives do no damage"
+          },
+          "dm_remove_blood_player": {
+            "type": "boolean",
+            "title": "Remove blood on players"
+          },
+          "dm_remove_blood_walls": {
+            "type": "boolean",
+            "title": "Remove blood on walls"
+          },
+          "dm_remove_cash": {
+            "type": "boolean",
+            "title": "Remove money"
+          },
+          "dm_remove_chickens": {
+            "type": "boolean",
+            "title": "Remove chickens"
+          },
+          "dm_remove_objectives": {
+            "type": "boolean",
+            "title": "Remove bomb sites, the bomb and hostages"
+          },
+          "dm_remove_ragdoll": {
+            "type": "boolean",
+            "title": "Remove bodies"
+          },
+          "dm_remove_ragdoll_time": {
+            "type": "number",
+            "title": "Seconds before a body is removed",
+            "minimum": 0
+          },
+          "dm_remove_spawn_weapons": {
+            "type": "boolean",
+            "title": "Remove the weapons the game gives at spawn"
+          },
+          "dm_remove_ground_weapons": {
+            "type": "boolean",
+            "title": "Remove weapons lying on the map"
+          },
+          "dm_remove_dropped_weapons": {
+            "type": "boolean",
+            "title": "Remove dropped weapons"
+          },
+          "dm_replenish_ammo_empty": {
+            "type": "boolean",
+            "title": "Refill ammo when the weapon is empty"
+          },
+          "dm_replenish_ammo_reload": {
+            "type": "boolean",
+            "title": "Refill ammo on reload"
+          },
+          "dm_replenish_ammo_kill": {
+            "type": "boolean",
+            "title": "Refill ammo on a kill"
+          },
+          "dm_replenish_ammo_type": {
+            "type": "integer",
+            "title": "What a kill refills",
+            "enum": [1, 2, 3],
+            "x-5stack-enum-names": ["Magazine", "Spare ammo", "Both"]
+          },
+          "dm_replenish_ammo_hs_kill": {
+            "type": "boolean",
+            "title": "Refill ammo on a headshot kill"
+          },
+          "dm_replenish_ammo_hs_type": {
+            "type": "integer",
+            "title": "What a headshot kill refills",
+            "enum": [1, 2, 3],
+            "x-5stack-enum-names": ["Magazine", "Spare ammo", "Both"]
+          },
+          "dm_replenish_grenade": {
+            "type": "boolean",
+            "title": "Unlimited grenades"
+          },
+          "dm_replenish_grenade_kill": {
+            "type": "boolean",
+            "title": "Give the grenade back after a kill with it"
+          },
+          "dm_nade_messages": {
+            "type": "boolean",
+            "title": "Hide grenade messages"
+          },
+          "dm_cash_messages": {
+            "type": "boolean",
+            "title": "Hide money messages"
+          },
+          "dm_hp_enable": {
+            "type": "boolean",
+            "title": "Health for kills"
+          },
+          "dm_hp_start": {
+            "type": "integer",
+            "title": "Health at spawn",
+            "minimum": 1
+          },
+          "dm_hp_max": {
+            "type": "integer",
+            "title": "Most health a player can have",
+            "minimum": 1
+          },
+          "dm_hp_kill": {
+            "type": "integer",
+            "title": "Health for a kill",
+            "minimum": 0
+          },
+          "dm_hp_headshot": {
+            "type": "integer",
+            "title": "Health for a headshot kill",
+            "minimum": 0
+          },
+          "dm_hp_knife": {
+            "type": "integer",
+            "title": "Health for a knife kill",
+            "minimum": 0
+          },
+          "dm_hp_nade": {
+            "type": "integer",
+            "title": "Health for a grenade kill",
+            "minimum": 0
+          },
+          "dm_hp_messages": {
+            "type": "boolean",
+            "title": "Messages about health gained"
+          },
+          "dm_ap_enable": {
+            "type": "boolean",
+            "title": "Armor for kills"
+          },
+          "dm_ap_max": {
+            "type": "integer",
+            "title": "Most armor a player can have",
+            "minimum": 0
+          },
+          "dm_ap_kill": {
+            "type": "integer",
+            "title": "Armor for a kill",
+            "minimum": 0
+          },
+          "dm_ap_headshot": {
+            "type": "integer",
+            "title": "Armor for a headshot kill",
+            "minimum": 0
+          },
+          "dm_ap_knife": {
+            "type": "integer",
+            "title": "Armor for a knife kill",
+            "minimum": 0
+          },
+          "dm_ap_nade": {
+            "type": "integer",
+            "title": "Armor for a grenade kill",
+            "minimum": 0
+          },
+          "dm_ap_messages": {
+            "type": "boolean",
+            "title": "Messages about armor gained"
+          }
+        },
+        "x-5stack-ignored": ["dm_remove_buyzones"]
+      },
+      "Preferences": {
+        "type": "object",
+        "title": "What a new player starts with (they can change it in the settings menu)",
+        "x-5stack-order": [
+          "dm_cookie_damage_panel",
+          "dm_cookie_damage_popup",
+          "dm_cookie_damage_text",
+          "dm_cookie_killfeed",
+          "dm_cookie_sounds_death",
+          "dm_cookie_sounds_gunshots",
+          "dm_cookie_sounds_bodyshots",
+          "dm_cookie_sounds_headshots",
+          "dm_cookie_headshot_only",
+          "dm_cookie_bell_hit",
+          "dm_cookie_bell_kill",
+          "dm_cookie_bell_headshot"
+        ],
+        "properties": {
+          "dm_cookie_damage_panel": {
+            "type": "boolean",
+            "title": "Damage panel"
+          },
+          "dm_cookie_damage_popup": {
+            "type": "boolean",
+            "title": "Damage above the enemy"
+          },
+          "dm_cookie_damage_text": {
+            "type": "boolean",
+            "title": "Damage in chat"
+          },
+          "dm_cookie_killfeed": {
+            "type": "boolean",
+            "title": "Only their own kills in the kill feed"
+          },
+          "dm_cookie_sounds_death": {
+            "type": "boolean",
+            "title": "Mute death sounds"
+          },
+          "dm_cookie_sounds_gunshots": {
+            "type": "boolean",
+            "title": "Mute gunshots from far away"
+          },
+          "dm_cookie_sounds_bodyshots": {
+            "type": "boolean",
+            "title": "Mute body hit sounds"
+          },
+          "dm_cookie_sounds_headshots": {
+            "type": "boolean",
+            "title": "Mute headshot sounds"
+          },
+          "dm_cookie_headshot_only": {
+            "type": "boolean",
+            "title": "Headshots only"
+          },
+          "dm_cookie_bell_hit": {
+            "type": "boolean",
+            "title": "Bell on a hit"
+          },
+          "dm_cookie_bell_kill": {
+            "type": "boolean",
+            "title": "Bell on a kill"
+          },
+          "dm_cookie_bell_headshot": {
+            "type": "boolean",
+            "title": "Bell on a headshot"
+          }
+        }
+      },
+      "Equipment": {
+        "type": "object",
+        "title": "Weapons and equipment",
+        "x-5stack-order": [
+          "Loadout",
+          "Primary",
+          "Secondary",
+          "Tertiary",
+          "Grenades",
+          "Utilities",
+          "Armor",
+          "TeamSkins"
+        ],
+        "properties": {
+          "Loadout": {
+            "type": "object",
+            "title": "Weapon menu",
+            "x-5stack-order": ["dm_gun_menu_mode", "dm_loadout_style", "dm_fast_equip"],
+            "properties": {
+              "dm_gun_menu_mode": {
+                "type": "integer",
+                "title": "Weapon menu",
+                "enum": [1, 2, 3, 4, 5, 6],
+                "x-5stack-enum-names": [
+                  "All weapons",
+                  "Primary weapons only",
+                  "Pistols only",
+                  "Knife and Zeus only",
+                  "Random weapons",
+                  "Off"
+                ]
+              },
+              "dm_loadout_style": {
+                "type": "integer",
+                "title": "When a chosen weapon arrives",
+                "enum": [1, 2],
+                "x-5stack-enum-names": ["At the next respawn", "Right away"]
+              },
+              "dm_fast_equip": {
+                "type": "boolean",
+                "title": "Fast weapon switching"
+              }
+            }
+          },
+          "Primary": {
+            "type": "object",
+            "title": "Primary weapons (-1 no limit, 0 off, or how many players may have one)",
+            "x-5stack-order": [
+              "weapon_ak47",
+              "weapon_m4a1",
+              "weapon_m4a1_silencer",
+              "weapon_sg556",
+              "weapon_aug",
+              "weapon_galilar",
+              "weapon_famas",
+              "weapon_awp",
+              "weapon_ssg08",
+              "weapon_g3sg1",
+              "weapon_scar20",
+              "weapon_m249",
+              "weapon_negev",
+              "weapon_nova",
+              "weapon_xm1014",
+              "weapon_sawedoff",
+              "weapon_mag7",
+              "weapon_mac10",
+              "weapon_mp9",
+              "weapon_mp7",
+              "weapon_mp5sd",
+              "weapon_ump45",
+              "weapon_p90",
+              "weapon_bizon"
+            ],
+            "properties": {
+              "weapon_ak47": {
+                "type": "integer",
+                "title": "AK-47",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_m4a1": {
+                "type": "integer",
+                "title": "M4A4",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_m4a1_silencer": {
+                "type": "integer",
+                "title": "M4A1-S",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_sg556": {
+                "type": "integer",
+                "title": "SG 553",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_aug": {
+                "type": "integer",
+                "title": "AUG",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_galilar": {
+                "type": "integer",
+                "title": "Galil AR",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_famas": {
+                "type": "integer",
+                "title": "FAMAS",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_awp": {
+                "type": "integer",
+                "title": "AWP",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_ssg08": {
+                "type": "integer",
+                "title": "SSG 08",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_g3sg1": {
+                "type": "integer",
+                "title": "G3SG1",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_scar20": {
+                "type": "integer",
+                "title": "SCAR-20",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_m249": {
+                "type": "integer",
+                "title": "M249",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_negev": {
+                "type": "integer",
+                "title": "Negev",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_nova": {
+                "type": "integer",
+                "title": "Nova",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_xm1014": {
+                "type": "integer",
+                "title": "XM1014",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_sawedoff": {
+                "type": "integer",
+                "title": "Sawed-Off",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_mag7": {
+                "type": "integer",
+                "title": "MAG-7",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_mac10": {
+                "type": "integer",
+                "title": "MAC-10",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_mp9": {
+                "type": "integer",
+                "title": "MP9",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_mp7": {
+                "type": "integer",
+                "title": "MP7",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_mp5sd": {
+                "type": "integer",
+                "title": "MP5-SD",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_ump45": {
+                "type": "integer",
+                "title": "UMP-45",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_p90": {
+                "type": "integer",
+                "title": "P90",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_bizon": {
+                "type": "integer",
+                "title": "PP-Bizon",
+                "minimum": -1,
+                "maximum": 64
+              }
+            }
+          },
+          "Secondary": {
+            "type": "object",
+            "title": "Pistols (-1 no limit, 0 off, or how many players may have one)",
+            "x-5stack-order": [
+              "weapon_glock",
+              "weapon_p250",
+              "weapon_cz75a",
+              "weapon_usp_silencer",
+              "weapon_fiveseven",
+              "weapon_deagle",
+              "weapon_revolver",
+              "weapon_elite",
+              "weapon_tec9",
+              "weapon_hkp2000"
+            ],
+            "properties": {
+              "weapon_glock": {
+                "type": "integer",
+                "title": "Glock-18",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_p250": {
+                "type": "integer",
+                "title": "P250",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_cz75a": {
+                "type": "integer",
+                "title": "CZ75-Auto",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_usp_silencer": {
+                "type": "integer",
+                "title": "USP-S",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_fiveseven": {
+                "type": "integer",
+                "title": "Five-SeveN",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_deagle": {
+                "type": "integer",
+                "title": "Desert Eagle",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_revolver": {
+                "type": "integer",
+                "title": "R8 Revolver",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_elite": {
+                "type": "integer",
+                "title": "Dual Berettas",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_tec9": {
+                "type": "integer",
+                "title": "Tec-9",
+                "minimum": -1,
+                "maximum": 64
+              },
+              "weapon_hkp2000": {
+                "type": "integer",
+                "title": "P2000",
+                "minimum": -1,
+                "maximum": 64
+              }
+            }
+          },
+          "Tertiary": {
+            "type": "object",
+            "title": "Zeus",
+            "x-5stack-order": [
+              "dm_zeus",
+              "dm_zeus_spawn",
+              "dm_zeus_kill",
+              "dm_zeus_kill_taser",
+              "dm_zeus_kill_knife"
+            ],
+            "properties": {
+              "dm_zeus": {
+                "type": "boolean",
+                "title": "Players may pick a Zeus"
+              },
+              "dm_zeus_spawn": {
+                "type": "boolean",
+                "title": "Zeus at spawn"
+              },
+              "dm_zeus_kill": {
+                "type": "boolean",
+                "title": "Zeus after any kill"
+              },
+              "dm_zeus_kill_taser": {
+                "type": "boolean",
+                "title": "Zeus after a Zeus kill"
+              },
+              "dm_zeus_kill_knife": {
+                "type": "boolean",
+                "title": "Zeus after a knife kill"
+              }
+            }
+          },
+          "Grenades": {
+            "type": "object",
+            "title": "Grenades at spawn (how many)",
+            "x-5stack-order": [
+              "dm_nades_incendiary",
+              "dm_nades_molotov",
+              "dm_nades_decoy",
+              "dm_nades_flashbang",
+              "dm_nades_he",
+              "dm_nades_smoke",
+              "dm_nades_tactical"
+            ],
+            "properties": {
+              "dm_nades_incendiary": {
+                "type": "integer",
+                "title": "Incendiary",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "dm_nades_molotov": {
+                "type": "integer",
+                "title": "Molotov",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "dm_nades_decoy": {
+                "type": "integer",
+                "title": "Decoy",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "dm_nades_flashbang": {
+                "type": "integer",
+                "title": "Flashbang",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "dm_nades_he": {
+                "type": "integer",
+                "title": "HE grenade",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "dm_nades_smoke": {
+                "type": "integer",
+                "title": "Smoke",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "dm_nades_tactical": {
+                "type": "integer",
+                "title": "Tactical awareness grenade",
+                "minimum": 0,
+                "maximum": 10
+              }
+            }
+          },
+          "Utilities": {
+            "type": "object",
+            "title": "Healthshot",
+            "x-5stack-order": [
+              "dm_healthshot",
+              "dm_healthshot_health",
+              "dm_healthshot_total",
+              "dm_healthshot_spawn",
+              "dm_healthshot_kill",
+              "dm_healthshot_kill_knife"
+            ],
+            "properties": {
+              "dm_healthshot": {
+                "type": "boolean",
+                "title": "Players may use a healthshot"
+              },
+              "dm_healthshot_health": {
+                "type": "integer",
+                "title": "Health it gives",
+                "minimum": 1
+              },
+              "dm_healthshot_total": {
+                "type": "integer",
+                "title": "Most a player can carry",
+                "minimum": 0
+              },
+              "dm_healthshot_spawn": {
+                "type": "boolean",
+                "title": "Healthshot at spawn"
+              },
+              "dm_healthshot_kill": {
+                "type": "boolean",
+                "title": "Healthshot after any kill"
+              },
+              "dm_healthshot_kill_knife": {
+                "type": "boolean",
+                "title": "Healthshot after a knife kill"
+              }
+            }
+          },
+          "Armor": {
+            "type": "object",
+            "title": "Armor",
+            "x-5stack-order": ["dm_armor"],
+            "properties": {
+              "dm_armor": {
+                "type": "integer",
+                "title": "Armor at spawn",
+                "enum": [0, 1, 2],
+                "x-5stack-enum-names": ["None", "Vest", "Vest and helmet"]
+              }
+            }
+          },
+          "TeamSkins": {
+            "type": "object",
+            "x-5stack-order": [],
+            "properties": {}
+          }
+        }
+      }
+    }
+  },
+  "config_default": {
+    "Config": {
+      "dm_config_name": "Default"
+    },
+    "Options": {
+      "dm_enabled": true,
+      "dm_enable_valve_deathmatch": false,
+      "dm_welcomemsg": true,
+      "dm_infomsg": true,
+      "dm_free_for_all": true,
+      "dm_hide_radar": true,
+      "dm_reset_score": true,
+      "dm_display_killfeed": true,
+      "dm_display_killfeed_player": false,
+      "dm_display_killfeed_player_allow_client": true,
+      "dm_display_damage_panel": false,
+      "dm_display_damage_panel_allow_client": false,
+      "dm_display_damage_popup": false,
+      "dm_display_damage_popup_allow_client": false,
+      "dm_display_damage_text": false,
+      "dm_display_damage_text_allow_client": true,
+      "dm_sounds_bell_hit": false,
+      "dm_sounds_bell_hit_allow_client": true,
+      "dm_sounds_bell_kill": false,
+      "dm_sounds_bell_kill_allow_client": true,
+      "dm_sounds_bell_headshot": false,
+      "dm_sounds_bell_headshot_allow_client": true,
+      "dm_sounds_deaths": false,
+      "dm_sounds_deaths_allow_client": false,
+      "dm_sounds_bodyshots": false,
+      "dm_sounds_headshots": false,
+      "dm_sounds_headshots_allow_client": false,
+      "dm_sounds_gunshots": true,
+      "dm_sounds_gunshots_allow_client": true,
+      "dm_sounds_gunshots_distance": 1250,
+      "dm_headshot_only": false,
+      "dm_headshot_only_allow_client": true,
+      "dm_headshot_only_allow_world": false,
+      "dm_headshot_only_allow_knife": false,
+      "dm_headshot_only_allow_taser": false,
+      "dm_headshot_only_allow_nade": false,
+      "dm_respawn": true,
+      "dm_respawn_time": 1,
+      "dm_respawn_valve": false,
+      "dm_spawn_default": false,
+      "dm_spawn_los": true,
+      "dm_spawn_los_attempts": 64,
+      "dm_spawn_distance": 100000,
+      "dm_spawn_distance_attempts": 64,
+      "dm_spawn_protection_time": 0,
+      "dm_remove_knife_damage": false,
+      "dm_remove_blood_player": true,
+      "dm_remove_blood_walls": true,
+      "dm_remove_cash": true,
+      "dm_remove_chickens": true,
+      "dm_remove_objectives": true,
+      "dm_remove_ragdoll": true,
+      "dm_remove_ragdoll_time": 1,
+      "dm_remove_spawn_weapons": true,
+      "dm_remove_ground_weapons": true,
+      "dm_remove_dropped_weapons": true,
+      "dm_replenish_ammo_empty": true,
+      "dm_replenish_ammo_reload": false,
+      "dm_replenish_ammo_kill": true,
+      "dm_replenish_ammo_type": 3,
+      "dm_replenish_ammo_hs_kill": true,
+      "dm_replenish_ammo_hs_type": 3,
+      "dm_replenish_grenade": false,
+      "dm_replenish_grenade_kill": false,
+      "dm_nade_messages": true,
+      "dm_cash_messages": true,
+      "dm_hp_enable": true,
+      "dm_hp_start": 100,
+      "dm_hp_max": 100,
+      "dm_hp_kill": 15,
+      "dm_hp_headshot": 25,
+      "dm_hp_knife": 50,
+      "dm_hp_nade": 30,
+      "dm_hp_messages": true,
+      "dm_ap_enable": true,
+      "dm_ap_max": 100,
+      "dm_ap_kill": 5,
+      "dm_ap_headshot": 10,
+      "dm_ap_knife": 50,
+      "dm_ap_nade": 30,
+      "dm_ap_messages": true,
+      "dm_sounds_bodyshots_allow_client": true
+    },
+    "Preferences": {
+      "dm_cookie_damage_panel": false,
+      "dm_cookie_damage_popup": false,
+      "dm_cookie_damage_text": true,
+      "dm_cookie_killfeed": false,
+      "dm_cookie_sounds_death": false,
+      "dm_cookie_sounds_gunshots": false,
+      "dm_cookie_sounds_bodyshots": false,
+      "dm_cookie_sounds_headshots": false,
+      "dm_cookie_headshot_only": false,
+      "dm_cookie_bell_hit": false,
+      "dm_cookie_bell_kill": false,
+      "dm_cookie_bell_headshot": false
+    },
+    "Equipment": {
+      "Loadout": {
+        "dm_gun_menu_mode": 1,
+        "dm_loadout_style": 1,
+        "dm_fast_equip": false
+      },
+      "Primary": {
+        "weapon_ak47": -1,
+        "weapon_m4a1": -1,
+        "weapon_m4a1_silencer": -1,
+        "weapon_sg556": -1,
+        "weapon_aug": -1,
+        "weapon_galilar": -1,
+        "weapon_famas": -1,
+        "weapon_awp": -1,
+        "weapon_ssg08": -1,
+        "weapon_g3sg1": 0,
+        "weapon_scar20": 0,
+        "weapon_m249": 0,
+        "weapon_negev": 0,
+        "weapon_nova": 0,
+        "weapon_xm1014": 0,
+        "weapon_sawedoff": 0,
+        "weapon_mag7": 0,
+        "weapon_mac10": 0,
+        "weapon_mp9": 0,
+        "weapon_mp7": 0,
+        "weapon_mp5sd": 0,
+        "weapon_ump45": 0,
+        "weapon_p90": 0,
+        "weapon_bizon": 0
+      },
+      "Secondary": {
+        "weapon_glock": -1,
+        "weapon_p250": -1,
+        "weapon_cz75a": -1,
+        "weapon_usp_silencer": -1,
+        "weapon_fiveseven": -1,
+        "weapon_deagle": -1,
+        "weapon_revolver": -1,
+        "weapon_elite": 0,
+        "weapon_tec9": -1,
+        "weapon_hkp2000": -1
+      },
+      "Tertiary": {
+        "dm_zeus": false,
+        "dm_zeus_spawn": false,
+        "dm_zeus_kill": false,
+        "dm_zeus_kill_taser": false,
+        "dm_zeus_kill_knife": false
+      },
+      "Grenades": {
+        "dm_nades_incendiary": 0,
+        "dm_nades_molotov": 0,
+        "dm_nades_decoy": 0,
+        "dm_nades_flashbang": 0,
+        "dm_nades_he": 0,
+        "dm_nades_smoke": 0,
+        "dm_nades_tactical": 0
+      },
+      "Utilities": {
+        "dm_healthshot": false,
+        "dm_healthshot_health": 50,
+        "dm_healthshot_total": 4,
+        "dm_healthshot_spawn": false,
+        "dm_healthshot_kill": false,
+        "dm_healthshot_kill_knife": false
+      },
+      "Armor": {
+        "dm_armor": 2
+      },
+      "TeamSkins": {}
+    }
+  }
+}
