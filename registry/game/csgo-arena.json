@@ -1,0 +1,320 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "csgo-arena",
+  "kind": "game",
+  "game": "csgo",
+  "name": "Arena 1v1 (CS:GO)",
+  "author": "splewis",
+  "description": "1v1 arenas for CS:GO community servers: everyone plays a duel at the same time, winners move up an arena and losers move down. Rifle, pistol, AWP and Scout rounds, a gun menu (!guns) and a rating for each player. Needs maps made for it (am_ maps). Use it on a Custom server. Changed and published by Esport Adria, from csgo-multi-1v1 by splewis.",
+  "homepage": "https://github.com/splewis/csgo-multi-1v1",
+  "tags": ["gamemode", "arena", "1v1", "csgo"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "sourcemod": {
+      "repo": "EsportAdria/csgo-arena",
+      "asset": "csgo-arena-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/sourcemod/configs/arena_settings.cfg",
+  "config_schema": {
+    "type": "object",
+    "title": "Arena",
+    "description": "Settings of the arena mode. Other console variables go under Advanced.",
+    "x-5stack-format": "keyvalues",
+    "x-5stack-root": "Settings",
+    "x-5stack-order": ["Game", "Rounds", "Weapons", "Statistics", "Rules"],
+    "properties": {
+      "Game": {
+        "type": "object",
+        "title": "Game",
+        "x-5stack-order": [
+          "sm_multi1v1_roundtime",
+          "sm_multi1v1_randomize_arena_order",
+          "sm_multi1v1_mute_other_arenas",
+          "sm_multi1v1_block_radio",
+          "sm_multi1v1_use_team_tags",
+          "sm_multi1v1_use_mvp_stars",
+          "sm_multi1v1_use_assists",
+          "sm_multi1v1_message_prefix"
+        ],
+        "properties": {
+          "sm_multi1v1_roundtime": {
+            "type": "integer",
+            "title": "Round time in seconds",
+            "minimum": 5,
+            "maximum": 300
+          },
+          "sm_multi1v1_randomize_arena_order": {
+            "type": "boolean",
+            "title": "Mix the arenas every round (off: winners move up, losers move down)"
+          },
+          "sm_multi1v1_mute_other_arenas": {
+            "type": "boolean",
+            "title": "Mute shots from the other arenas"
+          },
+          "sm_multi1v1_block_radio": {
+            "type": "boolean",
+            "title": "Block radio messages"
+          },
+          "sm_multi1v1_use_team_tags": {
+            "type": "boolean",
+            "title": "Show the player's arena as their clan tag"
+          },
+          "sm_multi1v1_use_mvp_stars": {
+            "type": "boolean",
+            "title": "MVP stars count the rounds won in arena 1"
+          },
+          "sm_multi1v1_use_assists": {
+            "type": "boolean",
+            "title": "Assists count the rounds won in arena 1"
+          },
+          "sm_multi1v1_message_prefix": {
+            "type": "string",
+            "title": "Text in front of the plugin's chat messages",
+            "maxLength": 64
+          }
+        }
+      },
+      "Rounds": {
+        "type": "object",
+        "title": "Rounds",
+        "x-5stack-order": [
+          "sm_multi1v1_rifle_rounds",
+          "sm_multi1v1_pistol_rounds",
+          "sm_multi1v1_awp_rounds",
+          "sm_multi1v1_scout_rounds",
+          "sm_multi1v1_preference_weight",
+          "sm_multi1v1_flashbangs"
+        ],
+        "properties": {
+          "sm_multi1v1_rifle_rounds": {
+            "type": "string",
+            "title": "Rifle rounds",
+            "enum": ["always", "optional", "off"],
+            "x-5stack-enum-names": ["Always, for everyone", "Only for players who turn them on (!guns)", "Never"]
+          },
+          "sm_multi1v1_pistol_rounds": {
+            "type": "string",
+            "title": "Pistol rounds",
+            "enum": ["always", "optional", "off"],
+            "x-5stack-enum-names": ["Always, for everyone", "Only for players who turn them on (!guns)", "Never"]
+          },
+          "sm_multi1v1_awp_rounds": {
+            "type": "string",
+            "title": "AWP rounds",
+            "enum": ["always", "optional", "off"],
+            "x-5stack-enum-names": ["Always, for everyone", "Only for players who turn them on (!guns)", "Never"]
+          },
+          "sm_multi1v1_scout_rounds": {
+            "type": "string",
+            "title": "Scout rounds",
+            "enum": ["always", "optional", "off"],
+            "x-5stack-enum-names": ["Always, for everyone", "Only for players who turn them on (!guns)", "Never"]
+          },
+          "sm_multi1v1_preference_weight": {
+            "type": "number",
+            "title": "How much the rounds a player prefers count (0 for not at all)",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "sm_multi1v1_flashbangs": {
+            "type": "boolean",
+            "title": "Give flashbangs when both players want them"
+          }
+        }
+      },
+      "Weapons": {
+        "type": "object",
+        "title": "Weapons",
+        "x-5stack-order": [
+          "sm_multi1v1_menu_open_behavior",
+          "sm_multi1v1_pistol_behavior",
+          "sm_multi1v1_default_pistol",
+          "sm_multi1v1_show_rifle_menu",
+          "sm_multi1v1_show_pistol_menu",
+          "sm_multi1v1_block_guns_chat_commands"
+        ],
+        "properties": {
+          "sm_multi1v1_menu_open_behavior": {
+            "type": "string",
+            "title": "Open the gun menu by itself",
+            "enum": ["0", "1", "2"],
+            "x-5stack-enum-names": [
+              "Never, players type !guns",
+              "For players who have not chosen yet",
+              "Always when a player joins"
+            ]
+          },
+          "sm_multi1v1_pistol_behavior": {
+            "type": "string",
+            "title": "Pistol in rifle, AWP and Scout rounds",
+            "enum": ["0", "1", "2", "3"],
+            "x-5stack-enum-names": [
+              "The pistol the player chose",
+              "No pistol",
+              "Always the default pistol",
+              "The player's choice in rifle rounds, the default pistol in AWP rounds"
+            ]
+          },
+          "sm_multi1v1_default_pistol": {
+            "type": "string",
+            "title": "Default pistol",
+            "enum": [
+              "weapon_p250",
+              "weapon_glock",
+              "weapon_hkp2000",
+              "weapon_usp_silencer",
+              "weapon_fiveseven",
+              "weapon_tec9",
+              "weapon_cz75a",
+              "weapon_deagle"
+            ],
+            "x-5stack-enum-names": [
+              "P250",
+              "Glock-18",
+              "P2000",
+              "USP-S",
+              "Five-SeveN",
+              "Tec-9",
+              "CZ75-Auto",
+              "Desert Eagle"
+            ]
+          },
+          "sm_multi1v1_show_rifle_menu": {
+            "type": "boolean",
+            "title": "Players may choose their rifle"
+          },
+          "sm_multi1v1_show_pistol_menu": {
+            "type": "boolean",
+            "title": "Players may choose their pistol"
+          },
+          "sm_multi1v1_block_guns_chat_commands": {
+            "type": "boolean",
+            "title": "Hide the guns command in the chat"
+          }
+        }
+      },
+      "Statistics": {
+        "type": "object",
+        "title": "Statistics",
+        "x-5stack-order": ["sm_multi1v1_use_database", "sm_multi1v1_min_players_for_rating_changes"],
+        "properties": {
+          "sm_multi1v1_use_database": {
+            "type": "boolean",
+            "title": "Keep wins, losses and a rating for each player"
+          },
+          "sm_multi1v1_min_players_for_rating_changes": {
+            "type": "integer",
+            "title": "Fewest players on the server for ratings to change (0 for any number)",
+            "minimum": 0,
+            "maximum": 64
+          }
+        }
+      },
+      "Rules": {
+        "type": "object",
+        "title": "Rules",
+        "x-5stack-order": [
+          "mp_timelimit",
+          "mp_maxrounds",
+          "mp_freezetime",
+          "mp_round_restart_delay",
+          "mp_autokick",
+          "sv_full_alltalk",
+          "sv_deadtalk",
+          "sv_talk_enemy_dead",
+          "sv_talk_enemy_living"
+        ],
+        "properties": {
+          "mp_timelimit": {
+            "type": "integer",
+            "title": "Minutes per map (0 for no limit)",
+            "minimum": 0
+          },
+          "mp_maxrounds": {
+            "type": "integer",
+            "title": "Rounds per map (0 for no limit)",
+            "minimum": 0
+          },
+          "mp_freezetime": {
+            "type": "integer",
+            "title": "Freeze time in seconds",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "mp_round_restart_delay": {
+            "type": "integer",
+            "title": "Seconds between rounds",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "mp_autokick": {
+            "type": "boolean",
+            "title": "Kick players who are idle or hurt their team"
+          },
+          "sv_full_alltalk": {
+            "type": "boolean",
+            "title": "Everyone hears everyone"
+          },
+          "sv_deadtalk": {
+            "type": "boolean",
+            "title": "Dead players can be heard by their living teammates"
+          },
+          "sv_talk_enemy_dead": {
+            "type": "boolean",
+            "title": "Dead players hear the enemy's dead players"
+          },
+          "sv_talk_enemy_living": {
+            "type": "boolean",
+            "title": "Living players hear the enemy team"
+          }
+        }
+      }
+    }
+  },
+  "config_default": {
+    "Game": {
+      "sm_multi1v1_roundtime": 30,
+      "sm_multi1v1_randomize_arena_order": false,
+      "sm_multi1v1_mute_other_arenas": true,
+      "sm_multi1v1_block_radio": true,
+      "sm_multi1v1_use_team_tags": true,
+      "sm_multi1v1_use_mvp_stars": true,
+      "sm_multi1v1_use_assists": false,
+      "sm_multi1v1_message_prefix": "[{GREEN}Arena{NORMAL}]"
+    },
+    "Rounds": {
+      "sm_multi1v1_rifle_rounds": "always",
+      "sm_multi1v1_pistol_rounds": "optional",
+      "sm_multi1v1_awp_rounds": "optional",
+      "sm_multi1v1_scout_rounds": "off",
+      "sm_multi1v1_preference_weight": 1,
+      "sm_multi1v1_flashbangs": true
+    },
+    "Weapons": {
+      "sm_multi1v1_menu_open_behavior": "0",
+      "sm_multi1v1_pistol_behavior": "0",
+      "sm_multi1v1_default_pistol": "weapon_p250",
+      "sm_multi1v1_show_rifle_menu": true,
+      "sm_multi1v1_show_pistol_menu": true,
+      "sm_multi1v1_block_guns_chat_commands": true
+    },
+    "Statistics": {
+      "sm_multi1v1_use_database": true,
+      "sm_multi1v1_min_players_for_rating_changes": 0
+    },
+    "Rules": {
+      "mp_timelimit": 12,
+      "mp_maxrounds": 0,
+      "mp_freezetime": 3,
+      "mp_round_restart_delay": 1,
+      "mp_autokick": false,
+      "sv_full_alltalk": true,
+      "sv_deadtalk": true,
+      "sv_talk_enemy_dead": true,
+      "sv_talk_enemy_living": true
+    }
+  }
+}

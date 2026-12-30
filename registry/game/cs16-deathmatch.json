@@ -1,0 +1,435 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "cs16-deathmatch",
+  "kind": "game",
+  "game": "cs16",
+  "name": "Deathmatch (CS 1.6)",
+  "author": "ReDeathmatch",
+  "description": "Deathmatch for CS 1.6 community servers: quick respawns, a weapon menu, spawn protection, free for all or teams, health and ammo back for kills, and optional special rounds. Use it on a Custom server. Changed and published by Esport Adria, from ReDeathmatch by Sergey Shorokhov and its contributors.",
+  "homepage": "https://github.com/ReDeathmatch/ReDeathmatch_AMXX",
+  "tags": ["gamemode", "deathmatch", "ffa", "cs16"],
+  "verified": false,
+  "hot_swappable": false,
+  "variants": {
+    "amxmodx": {
+      "repo": "EsportAdria/cs16-deathmatch",
+      "asset": "cs16-deathmatch-*.zip",
+      "layout": "csgo"
+    }
+  },
+  "config_path": "addons/amxmodx/configs/redm/gamemode_deathmatch.json",
+  "config_schema": {
+    "type": "object",
+    "title": "Deathmatch",
+    "description": "Settings of the deathmatch mode. Everything else the plugin can do is in the advanced editor.",
+    "x-5stack-order": ["cvars", "equip"],
+    "properties": {
+      "cvars": {
+        "type": "object",
+        "title": "Game",
+        "x-5stack-order": [
+          "mp_timelimit",
+          "mp_freeforall",
+          "mp_forcerespawn",
+          "mp_respawn_immunitytime",
+          "mp_damage_headshot_only",
+          "redm_spawn_preset",
+          "redm_randomspawn_los",
+          "redm_randomspawn_dist",
+          "redm_equip_menu_open_by_g",
+          "redm_open_equip_menu",
+          "redm_block_drop_weapon",
+          "mp_free_armor",
+          "mp_infinite_ammo",
+          "redm_refill_ammo",
+          "redm_healer",
+          "redm_healer_hs",
+          "redm_fade",
+          "redm_hitsound",
+          "redm_hide_other_deathnotice",
+          "redm_sounds_distance",
+          "redm_modes_switch",
+          "redm_mode_vote_enable"
+        ],
+        "properties": {
+          "mp_timelimit": {
+            "type": "integer",
+            "title": "Minutes on one map (0 for no limit)",
+            "minimum": 0
+          },
+          "mp_freeforall": {
+            "type": "boolean",
+            "title": "Free for all: teammates can be killed too"
+          },
+          "mp_forcerespawn": {
+            "type": "number",
+            "title": "Seconds before a respawn",
+            "minimum": 0.1
+          },
+          "mp_respawn_immunitytime": {
+            "type": "number",
+            "title": "Seconds of protection after a respawn (0 for none)",
+            "minimum": 0
+          },
+          "mp_damage_headshot_only": {
+            "type": "boolean",
+            "title": "Headshots only"
+          },
+          "redm_spawn_preset": {
+            "type": "string",
+            "title": "Spawn points",
+            "enum": ["preset", "random", "none"],
+            "x-5stack-enum-names": [
+              "Spread over the map, where the plugin knows the map",
+              "Random places on the map (beta)",
+              "The map's own team spawns"
+            ]
+          },
+          "redm_randomspawn_los": {
+            "type": "boolean",
+            "title": "Respawn out of sight of enemies"
+          },
+          "redm_randomspawn_dist": {
+            "type": "integer",
+            "title": "Smallest distance to an enemy when respawning (game units)",
+            "minimum": 0
+          },
+          "redm_equip_menu_open_by_g": {
+            "type": "boolean",
+            "title": "Weapon menu on the drop key (G)"
+          },
+          "redm_open_equip_menu": {
+            "type": "boolean",
+            "title": "Open the weapon menu at every respawn"
+          },
+          "redm_block_drop_weapon": {
+            "type": "boolean",
+            "title": "Players cannot drop weapons"
+          },
+          "mp_free_armor": {
+            "type": "integer",
+            "title": "Free armor",
+            "enum": [0, 1, 2],
+            "x-5stack-enum-names": ["None", "Kevlar", "Kevlar and helmet"]
+          },
+          "mp_infinite_ammo": {
+            "type": "integer",
+            "title": "Ammo",
+            "enum": [0, 2, 1],
+            "x-5stack-enum-names": ["Normal", "Endless spare ammo", "Endless magazine, no reloading"]
+          },
+          "redm_refill_ammo": {
+            "type": "boolean",
+            "title": "Refill the magazine after a kill"
+          },
+          "redm_healer": {
+            "type": "integer",
+            "title": "Health back for a kill",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "redm_healer_hs": {
+            "type": "integer",
+            "title": "Health back for a headshot kill",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "redm_fade": {
+            "type": "boolean",
+            "title": "Flash the screen on a kill"
+          },
+          "redm_hitsound": {
+            "type": "boolean",
+            "title": "Sound when hitting an enemy"
+          },
+          "redm_hide_other_deathnotice": {
+            "type": "boolean",
+            "title": "Kill feed shows only your own kills"
+          },
+          "redm_sounds_distance": {
+            "type": "integer",
+            "title": "Mute gunshots farther away than this (game units, 0 to hear them all)",
+            "minimum": 0
+          },
+          "redm_modes_switch": {
+            "type": "string",
+            "title": "Special rounds (pistols only, headshots only and more)",
+            "enum": ["0", "sequentially", "random"],
+            "x-5stack-enum-names": ["Off", "One after another", "In random order"]
+          },
+          "redm_mode_vote_enable": {
+            "type": "boolean",
+            "title": "Special rounds: players vote for the next one"
+          }
+        },
+        "additionalProperties": true
+      },
+      "equip": {
+        "type": "object",
+        "title": "Weapons",
+        "x-5stack-order": ["primary", "secondary", "botEquip"],
+        "properties": {
+          "primary": {
+            "type": "array",
+            "title": "Primary weapons players can choose",
+            "items": {
+              "type": "string",
+              "enum": [
+                "weapon_m4a1",
+                "weapon_ak47",
+                "weapon_famas",
+                "weapon_galil",
+                "weapon_awp",
+                "weapon_mp5navy",
+                "weapon_p90",
+                "weapon_aug",
+                "weapon_sg552",
+                "weapon_scout",
+                "weapon_ump45",
+                "weapon_sg550",
+                "weapon_m249",
+                "weapon_g3sg1",
+                "weapon_m3",
+                "weapon_xm1014",
+                "weapon_tmp",
+                "weapon_mac10"
+              ]
+            }
+          },
+          "secondary": {
+            "type": "array",
+            "title": "Pistols players can choose",
+            "items": {
+              "type": "string",
+              "enum": [
+                "weapon_usp",
+                "weapon_glock18",
+                "weapon_deagle",
+                "weapon_p228",
+                "weapon_elite",
+                "weapon_fiveseven"
+              ]
+            }
+          },
+          "botEquip": {
+            "type": "object",
+            "title": "Bots",
+            "x-5stack-order": ["primary", "secondary"],
+            "properties": {
+              "primary": {
+                "type": "array",
+                "title": "Primary weapons",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "weapon_m4a1",
+                    "weapon_ak47",
+                    "weapon_famas",
+                    "weapon_galil",
+                    "weapon_awp",
+                    "weapon_mp5navy",
+                    "weapon_p90",
+                    "weapon_aug",
+                    "weapon_sg552",
+                    "weapon_scout",
+                    "weapon_ump45",
+                    "weapon_sg550",
+                    "weapon_m249",
+                    "weapon_g3sg1",
+                    "weapon_m3",
+                    "weapon_xm1014",
+                    "weapon_tmp",
+                    "weapon_mac10"
+                  ]
+                }
+              },
+              "secondary": {
+                "type": "array",
+                "title": "Pistols",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "weapon_usp",
+                    "weapon_glock18",
+                    "weapon_deagle",
+                    "weapon_p228",
+                    "weapon_elite",
+                    "weapon_fiveseven"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "additionalProperties": true
+  },
+  "config_default": {
+    "equip": {
+      "primary": [
+        "weapon_m4a1",
+        "weapon_ak47",
+        "weapon_famas",
+        "weapon_galil",
+        "weapon_awp",
+        "weapon_mp5navy",
+        "weapon_p90",
+        "weapon_aug",
+        "weapon_sg552",
+        "weapon_scout",
+        "weapon_ump45",
+        "weapon_sg550",
+        "weapon_m249",
+        "weapon_g3sg1",
+        "weapon_m3",
+        "weapon_xm1014",
+        "weapon_tmp",
+        "weapon_mac10"
+      ],
+      "secondary": [
+        "weapon_usp",
+        "weapon_glock18",
+        "weapon_deagle",
+        "weapon_p228",
+        "weapon_elite",
+        "weapon_fiveseven"
+      ],
+      "botEquip": {
+        "primary": ["weapon_famas", "weapon_galil"],
+        "secondary": ["weapon_deagle", "weapon_p228", "weapon_elite"]
+      }
+    },
+    "cvars": {
+      "redm_randomspawn": "1",
+      "redm_randomspawn_los": true,
+      "redm_randomspawn_dist": 1500,
+      "redm_spawn_preset": "preset",
+      "redm_aim_barrier": "0",
+      "redm_aim_barrier_always_show": "2",
+      "redm_equip_menu_open_by_g": true,
+      "redm_block_drop_weapon": true,
+      "redm_equip_manager": "1",
+      "redm_keep_weapon_slot": "0",
+      "redm_open_equip_menu": false,
+      "redm_healer": 10,
+      "redm_healer_hs": 20,
+      "redm_sounds_distance": 1500,
+      "redm_fade": true,
+      "redm_fade_colors": "0 200 0 50",
+      "redm_refill_ammo": true,
+      "redm_hitsound": false,
+      "mp_damage_headshot_only": false,
+      "redm_hide_other_deathnotice": false,
+      "redm_protection_color_t": "200 0 0 15",
+      "redm_protection_color_ct": "0 0 200 15",
+      "redm_tickets": "0",
+      "redm_tickets_hud_update_freq": "1.0",
+      "redm_tickets_hud_blink_percent": "10",
+      "redm_tickets_hud_type": "1",
+      "redm_tickets_hud_x": "0.5",
+      "redm_tickets_hud_y": "0.12",
+      "redm_tickets_hud_gap": "10",
+      "redm_modes_switch": "0",
+      "redm_mode_vote_enable": true,
+      "redm_mode_vote_time": "15",
+      "redm_mode_vote_extend_times": "1",
+      "redm_mode_title_hud_x": "-1.0",
+      "redm_mode_title_hud_y": "0.85",
+      "mp_timelimit": 15,
+      "mp_respawn_immunitytime": 2,
+      "mp_freeforall": true,
+      "bot_deathmatch": "1",
+      "bot_defer_to_human": "0",
+      "bot_join_after_player": "0",
+      "bot_quota_mode": "fill",
+      "mp_autoteambalance": "0",
+      "mp_buytime": "0",
+      "mp_ct_default_grenades": "",
+      "mp_t_default_grenades": "",
+      "mp_t_default_weapons_primary": "ak47",
+      "mp_ct_default_weapons_primary": "m4a1",
+      "mp_t_default_weapons_secondary": "glock18",
+      "mp_ct_default_weapons_secondary": "usp",
+      "mp_forcerespawn": 0.5,
+      "mp_free_armor": 2,
+      "mp_freezetime": "0",
+      "mp_give_player_c4": "0",
+      "mp_infinite_ammo": 2,
+      "mp_item_staytime": "0",
+      "mp_limitteams": "0",
+      "mp_startmoney": "0",
+      "mp_playerid": "0",
+      "mp_radio_maxinround": "0",
+      "mp_refill_bpammo_weapons": "2",
+      "mp_round_infinite": "bcdefg",
+      "mp_scoreboard_showhealth": "0",
+      "mp_scoreboard_showmoney": "0",
+      "mp_show_radioicon": "0",
+      "mp_weapons_allow_map_placed": "0",
+      "mp_roundrespawn_time": "9999999"
+    },
+    "modes": [
+      {
+        "name": "PISTOLS_ONLY_HS",
+        "equip": {
+          "secondary": [
+            "weapon_usp",
+            "weapon_glock18",
+            "weapon_deagle",
+            "weapon_p228",
+            "weapon_elite",
+            "weapon_fiveseven"
+          ]
+        },
+        "cvars": {
+          "mp_damage_headshot_only": "1",
+          "mp_t_default_weapons_primary": "",
+          "mp_ct_default_weapons_primary": "",
+          "mp_free_armor": "0"
+        }
+      },
+      {
+        "name": "SECOND_ROUND_WEAPONS",
+        "equip": {
+          "primary": [
+            "weapon_scout",
+            "weapon_famas",
+            "weapon_galil",
+            "weapon_mp5navy",
+            "weapon_p90",
+            "weapon_ump45",
+            "weapon_m3",
+            "weapon_xm1014",
+            "weapon_tmp",
+            "weapon_mac10"
+          ],
+          "secondary": [
+            "weapon_usp",
+            "weapon_glock18",
+            "weapon_deagle",
+            "weapon_p228",
+            "weapon_elite",
+            "weapon_fiveseven"
+          ]
+        },
+        "cvars": {
+          "mp_t_default_weapons_primary": "scout",
+          "mp_ct_default_weapons_primary": "scout",
+          "mp_t_default_weapons_secondary": "deagle",
+          "mp_ct_default_weapons_secondary": "deagle",
+          "mp_free_armor": "1"
+        }
+      },
+      {
+        "name": "ALL_WEAPONS_HS_ONLY",
+        "cvars": {
+          "mp_damage_headshot_only": "1"
+        }
+      },
+      {
+        "name": "ALL_WEAPONS"
+      }
+    ]
+  }
+}

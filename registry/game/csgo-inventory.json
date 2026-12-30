@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "slug": "csgo-inventory",
+  "kind": "game",
+  "game": "csgo",
+  "name": "Inventory Simulator (CS:GO)",
+  "author": "ianlucas",
+  "description": "Gives players the skins, knives, gloves, agents and music kits of their web-hosted inventory on CS:GO servers. Items that only exist in CS2 are left out. A changed loadout shows up with !ws (turn on invsim_ws_enabled), or by itself where the inventory API can report changes. Valve can ban every server login token (GSLT) on the owner's Steam account for this. Changed and published by Esport Adria, from Inventory Simulator for CS:GO by ianlucas.",
+  "homepage": "https://github.com/ianlucas/csgo-sm-inventory-simulator",
+  "tags": ["cosmetics", "skins", "fun", "csgo"],
+  "verified": false,
+  "hot_swappable": false,
+  "requires_service": "An Inventory Simulator API, set with invsim_url and invsim_apikey",
+  "requires_server_guidelines_disabled": true,
+  "variants": {
+    "sourcemod": {
+      "repo": "EsportAdria/csgo-inventory",
+      "asset": "InventorySimulator-v*-linux.zip",
+      "layout": "csgo"
+    }
+  },
+  "cvars": [
+    "invsim_url",
+    "invsim_apikey",
+    "invsim_ws_enabled",
+    "invsim_ws_immediately",
+    "invsim_require_inventory",
+    "invsim_autorefresh_interval",
+    "invsim_loadout_enabled",
+    "invsim_spray_enabled",
+    "invsim_stattrak_ignore_bots",
+    "invsim_minmodels"
+  ]
+}

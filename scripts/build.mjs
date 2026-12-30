@@ -132,6 +132,14 @@ async function resolveVariant(slug, runtime, variant) {
   return versions;
 }
 
+// By slug, the older games last: a panel from before them stops its sync at the
+// first runtime it does not know, and by then has every CS2 plugin.
+export function catalogOrder(a, b) {
+  const older = ({ game }) => Number(game !== undefined && game !== "cs2");
+
+  return older(a) - older(b) || a.slug.localeCompare(b.slug);
+}
+
 export async function main() {
   const { entries, problems } = await validateAll();
 
@@ -158,7 +166,7 @@ export async function main() {
     console.log(`  ${entry.slug}: ${versions.length} version(s)`);
   }
 
-  plugins.sort((a, b) => a.slug.localeCompare(b.slug));
+  plugins.sort(catalogOrder);
 
   await mkdir(path.join(DIST_DIR, "plugins"), { recursive: true });
 
