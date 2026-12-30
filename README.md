@@ -21,7 +21,7 @@ Two different things are called "plugin" in 5Stack, and both live here:
 | `kind` | What it is | Installed by |
 | --- | --- | --- |
 | `panel` | A web app that mounts as a native page at `/apps/<slug>` | `./plugin.sh <repo>` on the panel host |
-| `game` | A CS2 server plugin (SwiftlyS2 or CounterStrikeSharp) that loads into the game server | The panel, into each node's plugin store |
+| `game` | A server plugin that loads into the game server: SwiftlyS2 or CounterStrikeSharp for CS2, see [older games](#plugins-for-older-games) for the rest | The panel, into each node's plugin store |
 | `bundle` | One project shipping both halves itself | Both of the above |
 
 Most things that feel like a pair are not a bundle. A **panel** plugin that
@@ -176,6 +176,38 @@ open it on a node and link to it at the release that is installed.
 `forced_cvars` lists the console variables a plugin sets itself on every map
 load, after the server's configs have run. Setting one anywhere in the panel does
 nothing, so the panel warns when a config tries.
+
+### Plugins for older games
+
+An entry is for CS2 unless it names another `game`, and each game loads its own
+runtime:
+
+| `game` | Game | `variants` key |
+| --- | --- | --- |
+| `cs2` (default) | CS2 | `swiftlys2`, `counterstrikesharp` |
+| `csgo` | CS:GO | `sourcemod` |
+| `css` | CS:S | `sourcemod` |
+| `cs16` | CS 1.6 | `amxmodx` |
+
+A plugin for two games gets one entry per game. Every path is relative to the
+game's own folder: `csgo` for CS:GO, `cstrike` for CS:S and CS 1.6. The maps
+picked for a server arrive in its `mapcycle.txt`, so these entries need no
+`map_rotation`.
+
+A settings file in Valve KeyValues instead of JSON is described the same way.
+`config_schema` then says so, with the name of the root section:
+
+```json
+"config_path": "addons/sourcemod/configs/retakes_settings.cfg",
+"config_schema": { "type": "object", "x-5stack-format": "keyvalues", "x-5stack-root": "Settings" }
+```
+
+`config_default` has to be the whole file. Where the form should show only part of
+it, set `"additionalProperties": true` on that part of the schema.
+
+A CS:GO plugin that gives players skins, knives or gloves sets
+`requires_server_guidelines_disabled` too: Valve bans login tokens for those, so
+the panel asks for the same opt-in.
 
 ### Runtimes are not interchangeable
 

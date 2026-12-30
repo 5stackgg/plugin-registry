@@ -4,7 +4,13 @@ import path from "node:path";
 const REGISTRY_DIR = path.join(process.cwd(), "registry");
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const KINDS = new Set(["game", "panel", "bundle"]);
-const RUNTIMES = new Set(["swiftlys2", "counterstrikesharp"]);
+const GAME_RUNTIMES = {
+  cs2: ["swiftlys2", "counterstrikesharp"],
+  csgo: ["sourcemod"],
+  css: ["sourcemod"],
+  cs16: ["amxmodx"],
+};
+const RUNTIMES = new Set(Object.values(GAME_RUNTIMES).flat());
 const LAYOUTS = new Set(["csgo", "plugin"]);
 
 export async function loadEntries() {
@@ -133,6 +139,7 @@ export function validateEntry({ entry, filePath, directory, fileName }) {
     problems.push(...validateMapRotation(entry, filePath));
   }
 
+  problems.push(...validateGame(entry, filePath));
   problems.push(...validateConfig(entry, filePath));
   problems.push(...validateWorkshopAddons(entry, filePath));
   problems.push(...validateRequiresMetamod(entry, filePath));
@@ -152,6 +159,28 @@ export function validateEntry({ entry, filePath, directory, fileName }) {
   }
 
   return problems;
+}
+
+// The panel drops every version whose runtime the entry's game does not load,
+// and guesses CS:GO for a SourceMod plugin that names no game.
+export function validateGame(entry, filePath) {
+  const { game } = entry;
+
+  if (game !== undefined && !Object.hasOwn(GAME_RUNTIMES, game)) {
+    return [`${filePath}: game "${game}" must be one of ${Object.keys(GAME_RUNTIMES).join(", ")}`];
+  }
+
+  if (game !== undefined && entry.kind === "panel") {
+    return [`${filePath}: "game" only belongs on a game or bundle entry`];
+  }
+
+  return Object.keys(entry.variants ?? {})
+    .filter((runtime) => RUNTIMES.has(runtime) && !GAME_RUNTIMES[game ?? "cs2"].includes(runtime))
+    .map((runtime) =>
+      game === undefined
+        ? `${filePath}: ${runtime} does not load on CS2, so the entry needs a "game"`
+        : `${filePath}: ${runtime} does not load on ${game}`,
+    );
 }
 
 const MAP_ROTATION_DOCUMENT_TOKENS = new Set(["{{maps}}", "{{shuffle}}"]);
@@ -439,7 +468,9 @@ export function schemaProblems(schema, value, at) {
       const property = schema.properties?.[key];
 
       if (!property) {
-        problems.push(`${at}.${key} is not described by the schema`);
+        if (schema.additionalProperties !== true) {
+          problems.push(`${at}.${key} is not described by the schema`);
+        }
         continue;
       }
 

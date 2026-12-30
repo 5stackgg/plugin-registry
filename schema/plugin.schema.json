@@ -26,7 +26,17 @@
         "panel",
         "bundle"
       ],
-      "description": "game = CS2 server plugin, panel = Module Federation page, bundle = both."
+      "description": "game = server plugin, panel = Module Federation page, bundle = both."
+    },
+    "game": {
+      "enum": [
+        "cs2",
+        "csgo",
+        "css",
+        "cs16"
+      ],
+      "default": "cs2",
+      "description": "The game a server plugin is for: CS2, CS:GO, CS:S or CS 1.6. Required for anything but CS2."
     },
     "name": {
       "type": "string"
@@ -67,7 +77,7 @@
     "requires_server_guidelines_disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Needs FollowCS2ServerGuidelines set to false to work at all. The panel hides the plugin's functionality behind a per-install opt-in and warns that Valve can ban every GSLT on the operator's account."
+      "description": "Needs FollowCS2ServerGuidelines set to false to work at all. The panel hides the plugin's functionality behind a per-install opt-in and warns that Valve can ban every GSLT on the operator's account. Also set it on a CS:GO plugin that gives players skins, knives or gloves: Valve bans the same tokens for that."
     },
     "requires_metamod": {
       "type": "boolean",
@@ -94,12 +104,18 @@
         },
         "counterstrikesharp": {
           "$ref": "#/definitions/variant"
+        },
+        "sourcemod": {
+          "$ref": "#/definitions/variant"
+        },
+        "amxmodx": {
+          "$ref": "#/definitions/variant"
         }
       }
     },
     "config_schema": {
       "type": "object",
-      "description": "JSON Schema for the plugin's config file. The panel renders a form from it; without one the file is edited as JSON."
+      "description": "JSON Schema for the plugin's config file. The panel renders a form from it; without one the file is edited as JSON. x-5stack-format \"keyvalues\" writes the file as Valve KeyValues under the section x-5stack-root names. additionalProperties true lets config_default hold keys the form leaves out."
     },
     "config_path": {
       "type": "string",
@@ -267,7 +283,9 @@
           "runtime": {
             "enum": [
               "swiftlys2",
-              "counterstrikesharp"
+              "counterstrikesharp",
+              "sourcemod",
+              "amxmodx"
             ]
           },
           "url": {

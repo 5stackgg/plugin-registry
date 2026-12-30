@@ -3,10 +3,12 @@
 // detection: a build wrongly judged identical to the live site is never
 // deployed, and the registry silently stops updating.
 import assert from "node:assert/strict";
-import { selectLinuxAsset } from "./build.mjs";
+import { catalogOrder, selectLinuxAsset } from "./build.mjs";
 import { sameIndex } from "./changed.mjs";
 import {
   validateConfig,
+  validateEntry,
+  validateGame,
   validateMapRotation,
   validateRequiresMetamod,
   validateWorkshopAddons,
@@ -308,6 +310,88 @@ test("rejects workshop addons on a plugin with no SwiftlyS2 build", () => {
     "x.json",
   );
   assert.equal(problems.length, 1);
+});
+
+const olderEntry = (game, runtime, fields) => ({
+  slug: "older",
+  kind: "game",
+  name: "Older",
+  author: "Someone",
+  description: "A plugin for an older game.",
+  game,
+  variants: { [runtime]: { repo: "a/b", asset: "older-*.zip" } },
+  ...fields,
+});
+
+const entryProblems = (entry) =>
+  validateEntry({ entry, filePath: "x.json", directory: "game", fileName: "older.json" });
+
+test("accepts each older game with the runtime it loads", () => {
+  assert.deepEqual(entryProblems(olderEntry("csgo", "sourcemod")), []);
+  assert.deepEqual(entryProblems(olderEntry("css", "sourcemod")), []);
+  assert.deepEqual(entryProblems(olderEntry("cs16", "amxmodx")), []);
+});
+
+test("takes an entry that names no game as CS2", () => {
+  assert.deepEqual(validateGame(addonsEntry(), "x.json"), []);
+  assert.deepEqual(validateGame(addonsEntry({ game: "cs2" }), "x.json"), []);
+});
+
+// The panel would guess CS:GO for SourceMod, which is wrong for CS:S.
+test("rejects a SourceMod or AMX Mod X plugin that names no game", () => {
+  for (const runtime of ["sourcemod", "amxmodx"]) {
+    const problems = validateGame(olderEntry(undefined, runtime), "x.json");
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /needs a "game"/);
+  }
+});
+
+// The panel drops every version whose runtime the game does not load.
+test("rejects a runtime the game does not load", () => {
+  assert.equal(validateGame(olderEntry("css", "amxmodx"), "x.json").length, 1);
+  assert.equal(validateGame(olderEntry("cs16", "sourcemod"), "x.json").length, 1);
+  assert.equal(validateGame(olderEntry("csgo", "swiftlys2"), "x.json").length, 1);
+  assert.equal(validateGame(olderEntry("cs2", "sourcemod"), "x.json").length, 1);
+});
+
+test("rejects an unknown game, or a game on a panel plugin", () => {
+  assert.equal(validateGame(olderEntry("CS:GO", "sourcemod"), "x.json").length, 1);
+  assert.equal(validateGame({ kind: "panel", game: "csgo" }, "x.json").length, 1);
+});
+
+test("still rejects a runtime 5Stack does not run", () => {
+  const problems = entryProblems(olderEntry("csgo", "eventscripts"));
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /unknown runtime "eventscripts"/);
+});
+
+test("lets a schema describe only part of a default when it says so", () => {
+  const partial = (fields) =>
+    validateConfig(
+      configEntry({
+        config_schema: { type: "object", properties: { limit: { type: "integer" } }, ...fields },
+        config_default: { limit: 15, rest: "kept" },
+      }),
+      "x.json",
+    );
+  assert.deepEqual(partial({ additionalProperties: true }), []);
+  assert.equal(partial({}).length, 1);
+  assert.equal(partial({ additionalProperties: false }).length, 1);
+});
+
+// A panel from before the older games stops its sync at the first runtime it
+// does not know, so everything it can use has to come before that.
+test("lists the older games after every CS2 plugin", () => {
+  const order = [
+    { slug: "cs16-surf", game: "cs16" },
+    { slug: "retakes" },
+    { slug: "css-surf", game: "css" },
+    { slug: "arenas", game: "cs2" },
+    { slug: "cookies" },
+  ]
+    .sort(catalogOrder)
+    .map(({ slug }) => slug);
+  assert.deepEqual(order, ["arenas", "cookies", "retakes", "cs16-surf", "css-surf"]);
 });
 
 if (failures > 0) {
