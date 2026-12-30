@@ -5,7 +5,7 @@
   "game": "csgo",
   "name": "Retakes (CS:GO)",
   "author": "splewis",
-  "description": "Retakes for CS:GO community servers: the T side starts on a bombsite with the bomb, the CT side has to take it back. Comes with spawn points for the usual maps, rifle and pistol modes, a gun menu (!guns) and a spawn editor. Use it on a Custom server. A modified copy of csgo-retakes by splewis.",
+  "description": "Retakes for CS:GO community servers: the T side starts on a bombsite with the bomb, the CT side has to take it back. Comes with spawn points for the usual maps, rifle and pistol modes, a gun menu (!guns) and a spawn editor. Use it on a Custom server. Changed and published by Esport Adria, from csgo-retakes by splewis.",
   "homepage": "https://github.com/splewis/csgo-retakes",
   "tags": ["gamemode", "retakes", "csgo"],
   "verified": false,

@@ -5,7 +5,7 @@
   "game": "css",
   "name": "Deathmatch (CS:S)",
   "author": "AlliedModders",
-  "description": "Deathmatch for CS:S community servers: quick respawns, a weapon menu (type guns), preset or random spawn points, spawn protection, free for all or teams, and bots. Use it on a Custom server. A modified copy of CS:S DM by AlliedModders.",
+  "description": "Deathmatch for CS:S community servers: quick respawns, a weapon menu (type guns), preset or random spawn points, spawn protection, free for all or teams, and bots. Use it on a Custom server. Changed and published by Esport Adria, from CS:S DM by AlliedModders.",
   "homepage": "https://github.com/alliedmodders/cssdm",
   "tags": ["gamemode", "deathmatch", "ffa", "css"],
   "verified": false,

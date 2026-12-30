@@ -5,7 +5,7 @@
   "game": "csgo",
   "name": "Deathmatch (CS:GO)",
   "author": "Maxximou5",
-  "description": "Free-for-all deathmatch for CS:GO community servers: instant respawns on spread-out spawn points, a gun menu (!guns), headshot-only and pistol modes, spawn protection, health and ammo back on kills. Use it on a Custom server. A modified copy of csgo-deathmatch by Maxximou5.",
+  "description": "Free-for-all deathmatch for CS:GO community servers: instant respawns on spread-out spawn points, a gun menu (!guns), headshot-only and pistol modes, spawn protection, health and ammo back on kills. Use it on a Custom server. Changed and published by Esport Adria, from csgo-deathmatch by Maxximou5.",
   "homepage": "https://github.com/Maxximou5/csgo-deathmatch",
   "tags": ["gamemode", "deathmatch", "ffa", "csgo"],
   "verified": false,

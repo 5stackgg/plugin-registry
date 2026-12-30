@@ -5,7 +5,7 @@
   "game": "csgo",
   "name": "Arena 1v1 (CS:GO)",
   "author": "splewis",
-  "description": "1v1 arenas for CS:GO community servers: everyone plays a duel at the same time, winners move up an arena and losers move down. Rifle, pistol, AWP and Scout rounds, a gun menu (!guns) and a rating for each player. Needs maps made for it (am_ maps). Use it on a Custom server. A modified copy of csgo-multi-1v1 by splewis.",
+  "description": "1v1 arenas for CS:GO community servers: everyone plays a duel at the same time, winners move up an arena and losers move down. Rifle, pistol, AWP and Scout rounds, a gun menu (!guns) and a rating for each player. Needs maps made for it (am_ maps). Use it on a Custom server. Changed and published by Esport Adria, from csgo-multi-1v1 by splewis.",
   "homepage": "https://github.com/splewis/csgo-multi-1v1",
   "tags": ["gamemode", "arena", "1v1", "csgo"],
   "verified": false,

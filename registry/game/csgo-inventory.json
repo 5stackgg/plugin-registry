@@ -5,7 +5,7 @@
   "game": "csgo",
   "name": "Inventory Simulator (CS:GO)",
   "author": "ianlucas",
-  "description": "Gives players the skins, knives, gloves, agents and music kits of their web-hosted inventory on CS:GO servers. Items that only exist in CS2 are left out. A changed loadout shows up with !ws (turn on invsim_ws_enabled), or by itself where the inventory API can report changes. Valve can ban a server's login token (GSLT) for this, so use it only on servers with a token of their own. A modified copy of Inventory Simulator for CS:GO by ianlucas.",
+  "description": "Gives players the skins, knives, gloves, agents and music kits of their web-hosted inventory on CS:GO servers. Items that only exist in CS2 are left out. A changed loadout shows up with !ws (turn on invsim_ws_enabled), or by itself where the inventory API can report changes. Valve can ban every server login token (GSLT) on the owner's Steam account for this. Changed and published by Esport Adria, from Inventory Simulator for CS:GO by ianlucas.",
   "homepage": "https://github.com/ianlucas/csgo-sm-inventory-simulator",
   "tags": ["cosmetics", "skins", "fun", "csgo"],
   "verified": false,

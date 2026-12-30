@@ -5,7 +5,7 @@
   "game": "cs16",
   "name": "Map vote (CS 1.6)",
   "author": "Brad Jones and Fysiks",
-  "description": "Players vote for the next map near the end of the current one, or earlier with !rtv. They put a map in the vote with !nominate, or !nominate de_nuke. It offers the maps chosen for the server. Works with Deathmatch. Use it on a Custom server. A modified copy of Galileo by Brad Jones and Fysiks.",
+  "description": "Players vote for the next map near the end of the current one, or earlier with !rtv. They put a map in the vote with !nominate, or !nominate de_nuke. It offers the maps chosen for the server. Works with Deathmatch. Use it on a Custom server. Changed and published by Esport Adria, from Galileo by Brad Jones and Fysiks.",
   "homepage": "https://github.com/fysiks1/amxx-galileo",
   "tags": ["map vote", "rtv", "cs16"],
   "verified": false,

@@ -5,7 +5,7 @@
   "game": "css",
   "name": "Map vote (CS:S)",
   "author": "AlliedModders",
-  "description": "Players vote for the next map near the end of the current one, or earlier with !rtv. They put a map in the vote with !nominate, or !nominate de_nuke. It offers the maps chosen for the server. Works with Deathmatch, but not with Surf, which has a map vote of its own. Use it on a Custom server. A modified copy of SourceMod's own map vote by AlliedModders.",
+  "description": "Players vote for the next map near the end of the current one, or earlier with !rtv. They put a map in the vote with !nominate, or !nominate de_nuke. It offers the maps chosen for the server. Works with Deathmatch, but not with Surf, which has a map vote of its own. Use it on a Custom server. Changed and published by Esport Adria, from SourceMod's own map vote by AlliedModders.",
   "homepage": "https://github.com/alliedmodders/sourcemod",
   "tags": ["map vote", "rtv", "css"],
   "verified": false,

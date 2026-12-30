@@ -5,7 +5,7 @@
   "game": "cs16",
   "name": "Deathmatch (CS 1.6)",
   "author": "ReDeathmatch",
-  "description": "Deathmatch for CS 1.6 community servers: quick respawns, a weapon menu, spawn protection, free for all or teams, health and ammo back for kills, and optional special rounds. Use it on a Custom server. A modified copy of ReDeathmatch by Sergey Shorokhov and its contributors.",
+  "description": "Deathmatch for CS 1.6 community servers: quick respawns, a weapon menu, spawn protection, free for all or teams, health and ammo back for kills, and optional special rounds. Use it on a Custom server. Changed and published by Esport Adria, from ReDeathmatch by Sergey Shorokhov and its contributors.",
   "homepage": "https://github.com/ReDeathmatch/ReDeathmatch_AMXX",
   "tags": ["gamemode", "deathmatch", "ffa", "cs16"],
   "verified": false,

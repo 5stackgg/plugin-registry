@@ -5,7 +5,7 @@
   "game": "csgo",
   "name": "Surf (CS:GO)",
   "author": "shavit",
-  "description": "Surf for CS:GO community servers: a timer with stages, bonuses, records, five styles, practice checkpoints and a map vote. Comes with timer zones for more than 700 maps. Add surf maps to the panel and pick them for the server. Use it on a Custom server. A modified copy of bhoptimer by shavit, with zones from SurfTimer.",
+  "description": "Surf for CS:GO community servers: a timer with stages, bonuses, records, five styles, practice checkpoints and a map vote. Comes with timer zones for more than 700 maps. Add surf maps to the panel and pick them for the server. Use it on a Custom server. Changed and published by Esport Adria, from bhoptimer by shavit, with zones from SurfTimer.",
   "homepage": "https://github.com/shavitush/bhoptimer",
   "tags": ["gamemode", "surf", "csgo"],
   "verified": false,
